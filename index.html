@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;3LBN Premium Casino&quot;,&quot;short_name&quot;:&quot;3LBN&quot;,&quot;start_url&quot;:&quot;/&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0a0a0a&quot;,&quot;theme_color&quot;:&quot;#d4af37&quot;}">
+    <title>3LBN - Premium Gaming & Casino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --theme-gold: #d4af37; --theme-dark: #0a0a0a; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--theme-dark); margin: 0; padding: 0; user-select: none; overflow-x: hidden; color: white; background-image: url('https://www.transparenttextures.com/patterns/stardust.png'); }
+        .font-logo { font-family: 'Orbitron', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .mobile-container { max-width: 480px; margin: 0 auto; background: rgba(10, 10, 10, 0.95); min-height: 100vh; position: relative; overflow-x: hidden; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        
+        /* Premium Animations */
+        @keyframes pulseGold { 0% { box-shadow: 0 0 10px rgba(212,175,55,0.3); } 50% { box-shadow: 0 0 40px rgba(212,175,55,0.8); } 100% { box-shadow: 0 0 10px rgba(212,175,55,0.3); } }
+        @keyframes logoShine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes floatReverse { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(15px) rotate(-5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes loading { 0% { width: 0%; } 100% { width: 100%; } }
+        @keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(3600deg); } }
+        
+        .avatar-glow { animation: pulseGold 2s infinite; }
+        .glass-card { background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); }
+        .animated-logo { background: linear-gradient(90deg, #d4af37, #fff6cc, #d4af37, #ffcc00); background-size: 200% auto; animation: logoShine 3s linear infinite; -webkit-background-clip: text; color: transparent; }
+        .floating { animation: float 4s ease-in-out infinite; }
+        .floating-rev { animation: floatReverse 5s ease-in-out infinite; }
+        .wheel-spin-anim { animation: spinWheel 4s cubic-bezier(0.1, 0.8, 0.1, 1) forwards; }
+        
+        .magic-border { position: relative; }
+        .magic-border::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: linear-gradient(45deg, #d4af37, #ffdf00, #b8860b); z-index: -1; animation: logoShine 3s linear infinite; background-size: 200%; }
+        
+        .banner-slide { scroll-snap-align: center; flex: 0 0 100%; background-size: cover; background-position: center; }
+        
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%; background: #fff; cursor: pointer; border: 4px solid #d4af37; box-shadow: 0 0 10px #d4af37; margin-top: -10px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #333; border-radius: 5px; }
+        
+        .theme-text { color: #d4af37; }
+        .bg-theme-gold { background: linear-gradient(135deg, #d4af37, #b8860b); }
+        .btn-gold { background: linear-gradient(to right, #d4af37, #ffdf00, #d4af37); background-size: 200% auto; animation: logoShine 3s linear infinite; color: black; font-weight: 900; }
+    </style>
+</head>
+<body>
+
+<!-- ================= SPLASH SCREEN ================= -->
+<div id="splash-screen" class="fixed inset-0 z-[3000] bg-black flex flex-col items-center justify-center transition-opacity duration-700 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+    <i class="fas fa-dice text-red-500 text-6xl absolute top-20 left-10 floating opacity-60 drop-shadow-[0_0_15px_rgba(239,68,68,0.8)]"></i>
+    <i class="fas fa-coins text-yellow-500 text-5xl absolute bottom-32 right-12 floating-rev opacity-70 drop-shadow-[0_0_15px_rgba(234,179,8,0.8)]"></i>
+    <i class="fas fa-heart text-red-600 text-4xl absolute top-40 right-20 animate-pulse opacity-50"></i>
+    <i class="fas fa-spade text-gray-300 text-5xl absolute bottom-40 left-16 floating opacity-50"></i>
+    <i class="fas fa-gem text-blue-400 text-4xl absolute top-1/3 left-5 floating-rev opacity-50"></i>
+    
+    <div class="absolute inset-0 flex justify-center items-center overflow-hidden pointer-events-none"><div class="w-[50vw] h-[50vw] bg-yellow-600/20 rounded-full blur-[80px] absolute animate-pulse"></div></div>
+    
+    <div class="relative flex flex-col items-center justify-center z-10 floating">
+        <div class="relative w-36 h-36 flex items-center justify-center mb-6">
+            <div class="absolute inset-0 rounded-full border-t-4 border-yellow-400 border-r-4 border-transparent animate-spin" style="animation-duration: 2s;"></div>
+            <div class="absolute inset-2 rounded-full border-b-4 border-white border-l-4 border-transparent animate-spin" style="animation-duration: 1.5s; animation-direction: reverse;"></div>
+            <div class="w-28 h-28 bg-gradient-to-br from-yellow-600 to-black rounded-full flex items-center justify-center shadow-[0_0_60px_rgba(212,175,55,0.6)] z-10 magic-border"><i class="fas fa-crown text-6xl text-white drop-shadow-lg"></i></div>
+        </div>
+        <h1 class="text-7xl font-logo font-black animated-logo tracking-wider drop-shadow-[0_0_20px_rgba(212,175,55,0.8)]">3LBN</h1>
+        <p class="text-yellow-400 text-sm font-bold tracking-widest mt-4 animate-pulse uppercase">Premium Casino & Betting</p>
+        <div class="mt-8 bg-gray-900/80 border border-yellow-500/30 px-6 py-2 rounded-full flex items-center gap-2 shadow-lg"><i class="fas fa-shield-alt text-green-400"></i><span class="text-xs text-gray-300 font-bold">100% Safe & Secure</span></div>
+        <div class="w-64 h-1.5 bg-gray-800 rounded-full mt-6 overflow-hidden border border-gray-700"><div class="h-full bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 rounded-full animate-[loading_4.5s_ease-in-out_forwards]"></div></div>
+    </div>
+</div>
+
+<div id="game-transition-loader" class="fixed inset-0 z-[2500] bg-black/95 hidden flex-col items-center justify-center backdrop-blur-xl transition-opacity duration-300">
+    <div class="relative w-24 h-24 flex items-center justify-center mb-4"><i class="fas fa-circle-notch text-6xl text-yellow-500 animate-spin absolute"></i><i class="fas fa-gamepad text-2xl text-white absolute animate-pulse"></i></div>
+    <h2 class="text-2xl font-black animated-logo tracking-widest mb-2">LOADING GAME</h2>
+    <p class="text-xs text-gray-400 font-bold animate-pulse">Establishing secure connection...</p>
+</div>
+
+<div id="global-loader" class="fixed inset-0 z-[1500] bg-black/90 hidden flex-col items-center justify-center backdrop-blur-md transition-opacity">
+    <div class="w-16 h-16 border-4 border-yellow-400 border-b-transparent rounded-full animate-spin"></div>
+    <p class="text-yellow-400 mt-5 font-black text-xl animate-pulse" id="loader-text">Processing...</p>
+</div>
+
+<!-- ================= AUTHENTICATION ================= -->
+<div id="auth-screen" class="fixed inset-0 bg-[#0a0a0a] z-[500] flex items-center justify-center p-4 transition-opacity duration-500 hidden opacity-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]">
+    <div class="w-full max-w-sm relative overflow-y-auto max-h-[90vh] no-scrollbar">
+        <div class="text-center mb-6 floating mt-5">
+            <i class="fas fa-crown text-4xl text-yellow-500 mb-2 drop-shadow-[0_0_15px_rgba(234,179,8,0.8)]"></i>
+            <h1 class="text-5xl font-logo font-black animated-logo drop-shadow-[0_0_15px_rgba(212,175,55,0.6)]">3LBN</h1>
+        </div>
+        <div id="login-section" class="glass-card p-6 rounded-3xl magic-border">
+            <h2 class="text-white text-xl font-black mb-5 border-l-4 border-yellow-500 pl-2">VIP Login</h2>
+            <div class="space-y-4">
+                <input type="number" id="login-phone" placeholder="Phone Number" class="w-full bg-black/50 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-yellow-500 font-bold">
+                <div class="relative">
+                    <input type="password" id="login-pass" placeholder="Password" class="w-full bg-black/50 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-yellow-500 font-bold pr-10">
+                    <i class="fas fa-eye absolute right-4 top-4 text-gray-400 cursor-pointer hover:text-yellow-400" id="toggle-login-pass" onclick="togglePasswordVisibility('login-pass', 'toggle-login-pass')"></i>
+                </div>
+                <button onclick="handleLogin()" class="w-full btn-gold py-3.5 rounded-xl shadow-[0_0_20px_rgba(212,175,55,0.4)] active:scale-95 transition-all text-lg">ENTER CASINO</button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-5 font-bold cursor-pointer hover:text-white" onclick="toggleAuth('signup')">Don't have an account? <span class="text-yellow-400 border-b border-yellow-400">Join Now</span></p>
+        </div>
+        
+        <div id="signup-section" class="glass-card p-6 rounded-3xl magic-border hidden">
+            <h2 class="text-white text-xl font-black mb-5 border-l-4 border-yellow-500 pl-2">Create VIP Account</h2>
+            <div class="space-y-3">
+                <input type="text" id="reg-name" placeholder="Full Name" class="w-full bg-black/50 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold text-sm focus:border-yellow-500">
+                <input type="number" id="reg-phone" placeholder="Phone Number" class="w-full bg-black/50 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold text-sm focus:border-yellow-500">
+                <input type="text" id="reg-ref" placeholder="Promo/Referral Code (Optional)" class="w-full bg-black/50 border border-yellow-600/50 text-yellow-300 rounded-xl py-3 px-4 outline-none font-bold text-sm focus:border-yellow-500">
+                <div class="relative">
+                    <input type="password" id="reg-pass" placeholder="Password (Min 6 Chars)" class="w-full bg-black/50 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold text-sm pr-10 focus:border-yellow-500">
+                    <i class="fas fa-eye absolute right-4 top-4 text-gray-400 cursor-pointer hover:text-yellow-400" id="toggle-reg-pass" onclick="togglePasswordVisibility('reg-pass', 'toggle-reg-pass')"></i>
+                </div>
+                <button onclick="handleSignup()" class="w-full btn-gold py-3.5 rounded-xl shadow-[0_0_20px_rgba(212,175,55,0.4)] active:scale-95 transition-all text-lg">REGISTER</button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-5 font-bold cursor-pointer hover:text-white" onclick="toggleAuth('login')">Already a member? <span class="text-yellow-400 border-b border-yellow-400">Login</span></p>
+        </div>
+    </div>
+</div>
+
+<div class="mobile-container pb-20 relative">
+    <!-- HEADER -->
+    <header class="bg-black/80 backdrop-blur-xl sticky top-0 z-40 px-4 py-3 flex justify-between items-center border-b border-gray-800 shadow-md">
+        <div class="flex items-center gap-2">
+            <h1 onclick="tapSecretAdmin()" id="secret-admin-trigger" class="text-3xl font-logo font-black animated-logo tracking-wider cursor-pointer">3LBN</h1>
+        </div>
+        <div class="flex gap-2 items-center bg-gray-900 px-4 py-1.5 rounded-full border border-yellow-500/50 cursor-pointer shadow-inner" onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[3])">
+            <i class="fas fa-coins text-yellow-400 animate-pulse"></i><span class="font-black text-sm text-white">৳<span id="header-balance">0.00</span></span>
+        </div>
+    </header>
+
+    <main id="main-content" class="w-full relative z-10">
+        <!-- HOME -->
+        <div id="tab-home" class="tab-content active p-4">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-gray-400 font-bold"><i class="fas fa-users text-yellow-500"></i> <span id="live-players" class="text-white">2,845</span> Online</span>
+                <span class="text-[10px] text-yellow-400 font-bold border border-yellow-500/50 px-2 py-0.5 rounded-full bg-yellow-500/10"><i class="fas fa-shield-alt"></i> Provably Fair</span>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-2 mb-4 border border-gray-700 flex items-center overflow-hidden whitespace-nowrap shadow-inner">
+                <i class="fas fa-bullhorn text-yellow-400 mr-2 animate-pulse"></i>
+                <marquee class="text-xs font-bold text-yellow-400 w-full" scrollamount="4">🔥 User 017*** won ৳15,000 on CrashX! &nbsp; | &nbsp; 🎰 User 018*** hit JACKPOT! &nbsp; | &nbsp; 💰 69% First Deposit Bonus Available!</marquee>
+            </div>
+            
+            <!-- NEW SEARCH & CATEGORIES -->
+            <div class="relative mb-3">
+                <input type="text" placeholder="Search Games..." class="w-full bg-gray-900 border border-gray-700 text-white rounded-xl py-3 px-10 outline-none text-sm font-bold focus:border-yellow-500 transition">
+                <i class="fas fa-search absolute left-4 top-3.5 text-gray-500"></i>
+            </div>
+            <div class="flex gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
+                <button class="px-4 py-1.5 bg-yellow-600 rounded-full text-xs font-black text-black shrink-0 shadow-lg">All Games</button>
+                <button class="px-4 py-1.5 bg-gray-800 rounded-full text-xs font-bold text-gray-400 shrink-0 border border-gray-700 hover:text-white">Slots</button>
+                <button class="px-4 py-1.5 bg-gray-800 rounded-full text-xs font-bold text-gray-400 shrink-0 border border-gray-700 hover:text-white">Live Casino</button>
+                <button class="px-4 py-1.5 bg-gray-800 rounded-full text-xs font-bold text-gray-400 shrink-0 border border-gray-700 hover:text-white">Crash</button>
+            </div>
+
+            <!-- VIDEO AD CONTAINER -->
+            <div id="home-video-container" class="hidden mb-4 rounded-xl overflow-hidden border border-yellow-500/50 shadow-[0_0_15px_rgba(212,175,55,0.3)] relative">
+                <div class="absolute top-2 right-2 bg-black/60 px-2 py-0.5 rounded text-[8px] text-gray-300 z-10">SPONSORED</div>
+                <video id="home-ad-video" autoplay loop muted playsinline class="w-full h-44 object-cover"></video>
+            </div>
+
+            <div id="banner-slider" class="flex overflow-x-auto snap-x snap-mandatory gap-3 no-scrollbar mb-6 pb-2"></div>
+            
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-black text-white text-lg border-l-4 border-yellow-500 pl-2 flex items-center gap-2"><i class="fas fa-fire text-red-500"></i> Trending Games</h3>
+                <span class="text-xs text-yellow-500 cursor-pointer hover:underline" onclick="switchTab('games', document.querySelectorAll('.nav-item')[1])">View All</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4" id="games-container"></div>
+        </div>
+
+        <!-- GAMES CATALOG (Replaced Updates) -->
+        <div id="tab-games" class="tab-content p-4">
+            <h3 class="font-black text-white text-2xl mb-4 border-l-4 border-yellow-500 pl-3">Games Catalog</h3>
+            <div class="grid grid-cols-2 gap-4" id="all-games-container"></div>
+        </div>
+
+        <!-- PROMOTIONS (Replaced Agent) -->
+        <div id="tab-promo" class="tab-content p-4">
+            <h3 class="font-black text-white text-2xl mb-4 border-l-4 border-yellow-500 pl-3">Promotions</h3>
+            
+            <!-- Agent / Affiliate Block -->
+            <div class="bg-theme-gold p-5 rounded-3xl border border-yellow-300 mb-5 shadow-[0_0_20px_rgba(212,175,55,0.4)] relative magic-border text-center">
+                <h4 class="font-black text-black mb-1 text-lg">Refer & Earn Real Cash!</h4>
+                <p class="text-xs text-black/80 mb-4 font-bold">You get <span class="font-black text-white bg-black px-1 rounded">৳10</span> & they get <span class="font-black text-white bg-black px-1 rounded">৳9</span></p>
+                
+                <div class="bg-black/60 p-3 rounded-xl mb-4">
+                    <p class="text-[10px] text-yellow-400 font-bold uppercase mb-1">Your Referral Link</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="tab-agent-code" readonly class="w-full bg-gray-900 border border-yellow-500/50 text-yellow-100 rounded-lg py-2 px-3 outline-none text-[10px] font-black text-center tracking-widest overflow-hidden">
+                        <button onclick="copyCreds(document.getElementById('tab-agent-code').value, 'Referral Link')" class="bg-yellow-500 text-black px-4 font-black rounded-lg transition hover:bg-yellow-400"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center bg-black/40 p-3 rounded-xl border border-yellow-500/30">
+                    <div class="text-left">
+                        <p class="text-xs text-yellow-200 font-bold">Pending Bonus</p>
+                        <h2 class="text-2xl font-black text-white">৳<span id="agent-pending-claims">0</span></h2>
+                    </div>
+                    <button onclick="claimReferralBonus()" class="bg-white text-black font-black py-2 px-5 rounded-full shadow-lg active:scale-95 transition-all text-sm"><i class="fas fa-hand-holding-usd"></i> CLAIM</button>
+                </div>
+            </div>
+            
+            <!-- Other Promos -->
+            <div class="space-y-4">
+                <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-purple-500/50">
+                    <div>
+                        <h4 class="text-purple-400 font-bold"><i class="fas fa-sync-alt"></i> Weekly Cashback</h4>
+                        <p class="text-[10px] text-gray-400">Get up to 5% return on losses</p>
+                    </div>
+                    <button class="bg-purple-600/30 text-purple-400 px-3 py-1 rounded text-xs font-bold border border-purple-500/50" onclick="showToast('Available every Monday!')">View</button>
+                </div>
+                <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-blue-500/50">
+                    <div>
+                        <h4 class="text-blue-400 font-bold"><i class="fas fa-trophy"></i> Mega Tournament</h4>
+                        <p class="text-[10px] text-gray-400">Prize Pool: ৳1,00,000</p>
+                    </div>
+                    <button class="bg-blue-600/30 text-blue-400 px-3 py-1 rounded text-xs font-bold border border-blue-500/50" onclick="showToast('Join Next Week!')">Join</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WALLET -->
+        <div id="tab-wallet" class="tab-content p-4">
+            <div class="glass-card rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden mb-6 magic-border">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-3xl"></div>
+                <div class="flex items-center gap-4 relative z-10 border-b border-gray-700/50 pb-5 mb-5">
+                    <div class="relative w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-400 to-yellow-600 p-[2.5px] cursor-pointer avatar-glow" onclick="showModal('profileMenu')">
+                        <div class="w-full h-full bg-black rounded-full flex items-center justify-center overflow-hidden"><i class="fas fa-user-tie text-3xl text-yellow-100"></i></div>
+                    </div>
+                    <div>
+                        <h2 class="font-black text-xl tracking-wide text-yellow-500" id="wallet-profile-name">User</h2>
+                        <span class="bg-gray-900 text-yellow-400 text-[10px] font-black px-2.5 py-1 rounded-md border border-yellow-500/50"><i class="fas fa-crown"></i> VIP <span id="ui-vip-level">0</span></span>
+                    </div>
+                </div>
+                <div class="relative z-10 flex justify-between items-end border-b border-gray-800 pb-4 mb-4">
+                    <div>
+                        <p class="text-gray-400 text-[10px] font-semibold uppercase tracking-wider mb-1">Main Balance</p>
+                        <h1 class="text-3xl font-black animated-logo">৳ <span id="display-balance">0.00</span></h1>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-gray-400 text-[10px] font-semibold uppercase tracking-wider mb-1">Bonus Balance</p>
+                        <h2 class="text-xl font-black text-yellow-200">৳ <span id="display-bonus">0.00</span></h2>
+                    </div>
+                </div>
+                <div class="flex gap-2 relative z-10">
+                    <button onclick="showModal('deposit')" class="flex-1 btn-gold py-3 rounded-xl shadow-[0_5px_20px_rgba(212,175,55,0.4)] text-sm"><i class="fas fa-arrow-down"></i> Deposit</button>
+                    <button onclick="showModal('withdraw')" class="flex-1 bg-gray-900 text-white font-black py-3 rounded-xl border border-gray-600 shadow-lg text-sm"><i class="fas fa-arrow-up text-red-400"></i> Withdraw</button>
+                    <button onclick="showModal('transfer')" class="flex-1 bg-gray-900 text-white font-black py-3 rounded-xl border border-gray-600 shadow-lg text-sm"><i class="fas fa-exchange-alt text-blue-400"></i> Transfer</button>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-gray-400 text-sm mb-3 uppercase tracking-wider border-l-2 border-yellow-500 pl-2">Recent Transactions</h3>
+                <div id="user-trx-list" class="space-y-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LIVE CHAT BUTTON -->
+    <button onclick="openLiveChat()" class="fixed bottom-24 right-4 bg-gradient-to-r from-yellow-600 to-yellow-400 w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.6)] z-50 avatar-glow hover:scale-105 transition-transform border-2 border-black">
+        <i class="fas fa-headset text-black text-2xl"></i>
+    </button>
+
+    <!-- NEW BOTTOM NAV -->
+    <nav class="fixed bottom-0 w-full max-w-[480px] bg-black/95 backdrop-blur-xl border-t border-gray-800 px-2 py-3 flex justify-between items-center z-40 pb-5">
+        <div class="nav-item flex flex-col items-center cursor-pointer theme-text transition w-1/5" onclick="switchTab('home', this)"><i class="fas fa-home text-2xl mb-1"></i><span class="text-[10px] font-bold mt-1">Home</span></div>
+        <div class="nav-item flex flex-col items-center cursor-pointer text-gray-500 transition w-1/5" onclick="switchTab('games', this)"><i class="fas fa-gamepad text-2xl mb-1"></i><span class="text-[10px] font-bold mt-1">Games</span></div>
+        <div class="nav-item flex flex-col items-center cursor-pointer text-gray-500 transition w-1/5 relative" onclick="switchTab('promo', this)">
+            <div class="absolute -top-6 bg-theme-gold w-14 h-14 rounded-full flex items-center justify-center border-4 border-black shadow-[0_0_15px_rgba(212,175,55,0.6)] avatar-glow"><i class="fas fa-gift text-black text-2xl"></i></div>
+            <span class="text-[10px] font-bold mt-8">Promo</span>
+        </div>
+        <div class="nav-item flex flex-col items-center cursor-pointer text-gray-500 transition w-1/5" onclick="switchTab('wallet', this)"><i class="fas fa-wallet text-2xl mb-1"></i><span class="text-[10px] font-bold mt-1">Wallet</span></div>
+        <div class="nav-item flex flex-col items-center cursor-pointer text-gray-500 transition hover:text-yellow-400 w-1/5" onclick="showModal('profileMenu')"><i class="fas fa-user-circle text-2xl mb-1"></i><span class="text-[10px] font-bold mt-[2px]">Profile</span></div>
+    </nav>
+</div>
+
+<!-- ================= ALL MODALS ================= -->
+<div id="modal-overlay" class="fixed inset-0 bg-black/90 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+    
+    <!-- MAIN PROFILE MENU -->
+    <div id="modal-profileMenu" class="modal-content w-full max-w-sm bg-gray-900 border border-yellow-600/50 rounded-3xl p-5 hidden relative text-white shadow-[0_0_40px_rgba(212,175,55,0.3)] magic-border">
+        <i class="fas fa-times absolute top-5 right-5 text-gray-400 text-xl cursor-pointer hover:text-white z-20" onclick="closeModal()"></i>
+        <div class="flex items-center gap-4 border-b border-gray-800 pb-4 relative z-10">
+            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-yellow-400 to-yellow-600 p-[2px] avatar-glow">
+                <div class="w-full h-full bg-black rounded-full flex items-center justify-center overflow-hidden"><i class="fas fa-user-tie text-2xl text-yellow-100"></i></div>
+            </div>
+            <div>
+                <h2 class="font-black text-lg tracking-wide text-yellow-400" id="menu-profile-name">User</h2>
+                <span class="bg-gray-800 text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded border border-yellow-500/30">VIP <span id="menu-vip-level">0</span></span>
+                <span class="ml-1 text-[10px] bg-red-900/50 text-red-400 px-1.5 py-0.5 rounded border border-red-500/50" id="menu-kyc-status">Unverified</span>
+            </div>
+        </div>
+
+        <div class="space-y-2 mt-4 max-h-[60vh] overflow-y-auto no-scrollbar pb-2 relative z-10">
+            <button onclick="showModal('luckyspin')" class="w-full flex items-center justify-between p-3 bg-gradient-to-r from-purple-900/50 to-gray-800 rounded-xl border border-purple-500/50 hover:bg-purple-900/40 shadow-lg transition">
+                <div class="flex items-center"><i class="fas fa-dharmachakra text-purple-400 text-lg w-8 animate-spin-slow"></i> <span class="font-bold text-sm text-purple-200">Lucky Spin</span></div><i class="fas fa-chevron-right text-purple-500/50 text-xs"></i>
+            </button>
+            <button onclick="showModal('rewardcenter')" class="w-full flex items-center justify-between p-3 bg-gradient-to-r from-yellow-900/50 to-gray-800 rounded-xl border border-yellow-500/50 hover:bg-yellow-900/40 shadow-lg transition">
+                <div class="flex items-center"><i class="fas fa-gift text-yellow-400 text-lg w-8 animate-pulse"></i> <span class="font-bold text-sm text-yellow-200">Reward Center</span></div><i class="fas fa-chevron-right text-yellow-500/50 text-xs"></i>
+            </button>
+            <button onclick="claimDailyTask()" class="w-full flex items-center justify-between p-3 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 transition">
+                <div class="flex items-center"><i class="fas fa-calendar-check text-yellow-400 text-lg w-8"></i> <span class="font-bold text-sm">Daily Sign-in ৳1</span></div><i class="fas fa-chevron-right text-gray-500 text-xs"></i>
+            </button>
+            <button onclick="showModal('editprofile')" class="w-full flex items-center justify-between p-3 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 transition">
+                <div class="flex items-center"><i class="fas fa-user-cog text-yellow-400 text-lg w-8"></i> <span class="font-bold text-sm">Profile Setup</span></div><i class="fas fa-chevron-right text-gray-500 text-xs"></i>
+            </button>
+            <button onclick="showToast('KYC System Coming Soon!')" class="w-full flex items-center justify-between p-3 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 transition">
+                <div class="flex items-center"><i class="fas fa-id-card text-blue-400 text-lg w-8"></i> <span class="font-bold text-sm">KYC Verification</span></div><i class="fas fa-chevron-right text-gray-500 text-xs"></i>
+            </button>
+            <button onclick="showToast('Security Options Coming Soon!')" class="w-full flex items-center justify-between p-3 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 transition">
+                <div class="flex items-center"><i class="fas fa-shield-alt text-green-400 text-lg w-8"></i> <span class="font-bold text-sm">Security Settings</span></div><i class="fas fa-chevron-right text-gray-500 text-xs"></i>
+            </button>
+            <button onclick="showModal('vip')" class="w-full flex items-center justify-between p-3 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 transition">
+                <div class="flex items-center"><i class="fas fa-crown text-yellow-400 text-lg w-8"></i> <span class="font-bold text-sm">VIP Center</span></div><i class="fas fa-chevron-right text-gray-500 text-xs"></i>
+            </button>
+            <button onclick="logoutUser()" class="w-full flex items-center justify-center p-3 bg-red-900/20 rounded-xl hover:bg-red-900/40 border border-red-900/50 mt-4 transition">
+                <i class="fas fa-sign-out-alt text-red-400 mr-2"></i> <span class="font-bold text-red-400">Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- LUCKY SPIN MODAL -->
+    <div id="modal-luckyspin" class="modal-content w-full max-w-sm bg-gray-900 border border-purple-500/50 rounded-3xl p-6 hidden relative text-white shadow-2xl flex flex-col items-center text-center">
+        <i class="fas fa-times absolute top-4 right-4 text-gray-400 text-xl cursor-pointer hover:text-white z-20" onclick="closeModal()"></i>
+        <h3 class="font-black text-2xl text-purple-400 mb-2">Lucky Spin</h3>
+        <p class="text-xs text-gray-400 mb-6">Cost: ৳10 / Spin</p>
+        
+        <div class="relative w-64 h-64 mb-8">
+            <i class="fas fa-caret-down text-4xl text-yellow-400 absolute -top-4 left-1/2 transform -translate-x-1/2 z-20 drop-shadow-lg"></i>
+            <div id="spin-wheel" class="w-full h-full rounded-full border-8 border-gray-800 relative overflow-hidden bg-gradient-to-tr from-purple-800 to-indigo-900 shadow-[0_0_30px_rgba(168,85,247,0.5)]">
+                <div class="absolute inset-0 flex items-center justify-center text-5xl opacity-20"><i class="fas fa-dharmachakra"></i></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <button onclick="startLuckySpin()" class="w-16 h-16 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full font-black text-black border-4 border-black shadow-lg z-10 hover:scale-105 transition">SPIN</button>
+            </div>
+        </div>
+        <p class="text-sm font-bold text-yellow-400 bg-yellow-900/30 px-4 py-2 rounded-full border border-yellow-600/50" id="spin-result">Win Huge Prizes!</p>
+    </div>
+
+    <!-- TRANSFER BALANCE MODAL -->
+    <div id="modal-transfer" class="modal-content w-full max-w-sm glass-card border border-blue-500/50 rounded-3xl p-6 hidden relative text-white shadow-2xl">
+        <i class="fas fa-times absolute top-5 right-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="closeModal()"></i>
+        <h3 class="font-black text-2xl mb-5 flex items-center gap-2"><i class="fas fa-exchange-alt text-blue-400"></i> Transfer</h3>
+        <p class="text-xs text-gray-400 mb-4">Transfer Main Balance to another User.</p>
+        <div class="space-y-4">
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Recipient Phone Number</label>
+                <input type="number" id="transfer-phone" placeholder="017..." class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-blue-500 font-bold">
+            </div>
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Amount (৳)</label>
+                <input type="number" id="transfer-amount" placeholder="Min 10" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-blue-500 font-bold">
+            </div>
+            <button onclick="processTransfer()" class="w-full bg-gradient-to-r from-blue-700 to-blue-500 text-white font-black py-4 rounded-xl mt-2 text-lg active:scale-95 transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)]">Transfer Balance</button>
+        </div>
+    </div>
+
+    <!-- (Other Modals: Reward Center, Edit Profile, Deposit, Withdraw, VIP, Records, SkyCrash, CustomGame remain exactly same but properly wrapped) -->
+    
+    <!-- REWARD CENTER MODAL -->
+    <div id="modal-rewardcenter" class="modal-content w-full max-w-sm bg-gray-900 border border-yellow-600 rounded-3xl p-6 hidden relative text-white shadow-2xl max-h-[85vh] overflow-y-auto no-scrollbar">
+        <i class="fas fa-arrow-left absolute top-5 left-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="showModal('profileMenu')"></i>
+        <h3 class="font-black text-xl text-center mb-5 text-yellow-400"><i class="fas fa-gift"></i> Reward Center</h3>
+        <div class="bg-black/50 rounded-xl p-4 border border-gray-700 mb-5 shadow-inner">
+            <h4 class="text-xs text-gray-400 font-bold uppercase mb-2"><i class="fas fa-ticket-alt text-yellow-400"></i> Redeem Promo Code</h4>
+            <div class="flex gap-2">
+                <input type="text" id="promo-code-input" placeholder="Enter Code Here" class="w-full bg-gray-800 border border-gray-600 text-white rounded-lg py-3 px-3 outline-none text-sm font-black uppercase focus:border-yellow-500">
+                <button onclick="claimPromoCode()" class="btn-gold px-5 font-bold rounded-lg transition active:scale-95 shadow-lg text-sm">APPLY</button>
+            </div>
+        </div>
+        <h4 class="text-xs text-gray-400 font-bold uppercase mb-2 pl-1 border-l-2 border-yellow-500">Direct Admin Rewards</h4>
+        <div id="direct-rewards-list" class="space-y-3"></div>
+    </div>
+
+    <!-- EDIT PROFILE -->
+    <div id="modal-editprofile" class="modal-content w-full max-w-sm glass-card border border-gray-700 rounded-3xl p-6 hidden relative text-white shadow-2xl">
+        <i class="fas fa-arrow-left absolute top-5 left-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="showModal('profileMenu')"></i>
+        <h3 class="font-black text-xl text-center mb-5 text-yellow-400"><i class="fas fa-user-cog"></i> Profile Setup</h3>
+        <div class="space-y-4">
+            <div><label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Update Full Name</label><input type="text" id="edit-profile-name" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold focus:border-yellow-500"></div>
+            <div><label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Old Password</label><div class="relative"><input type="password" id="edit-profile-oldpass" placeholder="Required for security" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold pr-10 focus:border-yellow-500"><i class="fas fa-eye absolute right-4 top-4 text-gray-400 cursor-pointer hover:text-yellow-400" id="toggle-old-pass" onclick="togglePasswordVisibility('edit-profile-oldpass', 'toggle-old-pass')"></i></div></div>
+            <div><label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">New Password</label><div class="relative"><input type="password" id="edit-profile-newpass" placeholder="Min 6 chars (Optional)" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold pr-10 focus:border-yellow-500"><i class="fas fa-eye absolute right-4 top-4 text-gray-400 cursor-pointer hover:text-yellow-400" id="toggle-new-pass" onclick="togglePasswordVisibility('edit-profile-newpass', 'toggle-new-pass')"></i></div></div>
+            <button onclick="saveUserProfile()" class="w-full btn-gold font-black py-3.5 rounded-xl shadow-lg transition-all text-lg">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- DEPOSIT MODAL -->
+    <div id="modal-deposit" class="modal-content w-full max-w-sm glass-card border border-yellow-500/50 rounded-3xl p-6 hidden relative text-white shadow-2xl">
+        <i class="fas fa-times absolute top-5 right-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="closeModal()"></i>
+        <h3 class="font-black text-2xl mb-5 flex items-center gap-2"><i class="fas fa-arrow-down text-yellow-400"></i> Deposit</h3>
+        <div id="first-dep-banner" class="bg-theme-gold p-3 rounded-xl mb-4 shadow text-center border border-yellow-300 hidden magic-border">
+            <h4 id="user-deposit-title" class="font-black text-black drop-shadow tracking-wide"><i class="fas fa-gift text-red-600"></i> প্রথম ডিপোজিট বোনাস 69%</h4>
+        </div>
+        <div class="bg-gray-900 border border-gray-600 rounded-2xl p-4 mb-4 shadow-inner">
+            <p class="text-xs text-gray-400 mb-2 font-semibold text-center uppercase">Agent Cashout Number</p>
+            <div class="flex justify-between items-center bg-black p-3 rounded-xl border border-yellow-500/50">
+                <span class="text-yellow-400 font-black text-xl tracking-wider" id="display-agent-number">01711223344</span>
+                <button onclick="copyCreds(depositSettings.agentNumber, 'Number')" class="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-gray-700 transition"><i class="fas fa-copy text-yellow-400"></i> Copy</button>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Amount (Min 100)</label>
+                <div class="grid grid-cols-4 gap-1.5 mb-2">
+                    <button onclick="document.getElementById('dep-amount').value=100" class="bg-gray-800 text-xs py-2 rounded font-bold hover:bg-yellow-600 hover:text-black transition">100</button>
+                    <button onclick="document.getElementById('dep-amount').value=500" class="bg-gray-800 text-xs py-2 rounded font-bold hover:bg-yellow-600 hover:text-black transition">500</button>
+                    <button onclick="document.getElementById('dep-amount').value=1000" class="bg-gray-800 text-xs py-2 rounded font-bold hover:bg-yellow-600 hover:text-black transition">1000</button>
+                    <button onclick="document.getElementById('dep-amount').value=5000" class="bg-gray-800 text-xs py-2 rounded font-bold hover:bg-yellow-600 hover:text-black transition">5000</button>
+                </div>
+                <input type="number" id="dep-amount" placeholder="৳ Amount" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-yellow-500 font-bold">
+            </div>
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1">TrxID</label>
+                <input type="text" id="dep-trx" placeholder="BKA87X..." class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none focus:border-yellow-500 font-bold uppercase mt-1">
+            </div>
+            <button onclick="processDeposit()" class="w-full btn-gold font-black py-4 rounded-xl mt-4 text-lg shadow-[0_0_15px_rgba(212,175,55,0.4)] active:scale-95 transition-all">Submit Request</button>
+        </div>
+    </div>
+
+    <!-- WITHDRAW MODAL -->
+    <div id="modal-withdraw" class="modal-content w-full max-w-sm glass-card border border-red-500/50 rounded-3xl p-6 hidden relative text-white shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
+        <i class="fas fa-times absolute top-5 right-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="closeModal()"></i>
+        <h3 class="font-black text-2xl mb-5 flex items-center gap-2"><i class="fas fa-arrow-up text-red-400"></i> Withdraw</h3>
+        <div class="bg-gray-900 p-4 rounded-xl border border-gray-700 mb-3 text-center">
+            <p class="text-xs text-gray-400 font-semibold mb-1">Available Balance</p>
+            <p class="text-3xl font-black text-yellow-400">৳ <span class="game-bal">0.00</span></p>
+        </div>
+        <div class="bg-black/50 p-3 rounded-xl border border-gray-700 mb-4 shadow-inner">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-[10px] text-gray-400 font-bold uppercase"><i class="fas fa-sync-alt text-yellow-400"></i> Turnover Required</span>
+                <span class="text-xs text-white font-bold tracking-wider">৳<span id="ui-cur-turn">0</span> / ৳<span id="ui-req-turn">0</span></span>
+            </div>
+            <div class="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden"><div id="ui-turnover-bar" class="bg-yellow-500 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Select Account</label>
+                <select id="with-saved-method" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold text-sm mb-2 focus:border-yellow-500"></select>
+                <div id="inline-add-method" class="bg-black p-3 rounded-xl border border-gray-700 mt-2">
+                    <p class="text-[10px] text-yellow-400 font-bold mb-2">+ Add New Withdrawal Account</p>
+                    <div class="flex gap-2">
+                        <select id="new-method-provider" class="bg-gray-800 border border-gray-600 text-white rounded-lg py-2 px-2 text-xs font-bold outline-none"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select>
+                        <input type="number" id="new-method-number" placeholder="Number" class="w-full bg-gray-800 border border-gray-600 text-white rounded-lg py-2 px-3 text-xs outline-none font-bold focus:border-yellow-500">
+                    </div>
+                    <button onclick="savePaymentMethod()" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 rounded-lg text-xs mt-2 transition">Save Account</button>
+                </div>
+            </div>
+            <div>
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Amount (৳)</label>
+                <input type="number" id="with-amount" placeholder="Min 100" class="w-full bg-gray-900 border border-gray-600 text-white rounded-xl py-3 px-4 outline-none font-bold focus:border-red-500">
+            </div>
+            <button onclick="processWithdraw()" class="w-full bg-gradient-to-r from-red-800 to-red-600 text-white font-black py-4 rounded-xl mt-2 text-lg active:scale-95 transition-all shadow-lg">Submit Withdraw</button>
+        </div>
+    </div>
+
+    <!-- VIP CENTER -->
+    <div id="modal-vip" class="modal-content w-full max-w-sm glass-card border border-yellow-500/50 rounded-3xl p-6 hidden relative text-white shadow-2xl">
+        <i class="fas fa-arrow-left absolute top-5 left-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="showModal('profileMenu')"></i>
+        <h3 class="font-black text-xl text-center mb-5 text-yellow-400">VIP Center</h3>
+        <div class="bg-theme-gold rounded-2xl p-5 mb-5 border border-yellow-300 magic-border shadow-lg text-center">
+            <p class="text-xs font-bold text-black uppercase relative z-10">Current Level</p>
+            <h1 class="text-4xl font-black text-black mt-1 relative z-10 drop-shadow-md">VIP <span id="vip-display-lvl">0</span></h1>
+        </div>
+        <div class="bg-gray-900 p-4 rounded-xl border border-gray-700 text-center shadow-inner">
+            <h4 class="text-yellow-400 font-bold text-sm mb-2"><i class="fas fa-arrow-alt-circle-up"></i> Upgrade to VIP <span id="vip-next-lvl">1</span></h4>
+            <div class="mb-3 text-left">
+                <div class="flex justify-between text-[10px] text-gray-400 mb-1"><span>Deposit Required</span><span><span id="vip-cur-dep" class="text-white">0</span> / <span id="vip-req-dep">700</span></span></div>
+                <div class="w-full bg-black rounded-full h-1.5"><div id="vip-bar-dep" class="bg-yellow-400 h-1.5 rounded-full" style="width: 0%"></div></div>
+            </div>
+            <div class="mb-5 text-left">
+                <div class="flex justify-between text-[10px] text-gray-400 mb-1"><span>Betting Required</span><span><span id="vip-cur-bet" class="text-white">0</span> / <span id="vip-req-bet">3000</span></span></div>
+                <div class="w-full bg-black rounded-full h-1.5"><div id="vip-bar-bet" class="bg-yellow-400 h-1.5 rounded-full" style="width: 0%"></div></div>
+            </div>
+            <p class="text-xs text-green-400 font-bold mb-3 bg-green-900/30 py-1 rounded">Upgrade Bonus: ৳<span id="vip-upgrade-bonus">100</span></p>
+            <button onclick="upgradeVIP()" class="w-full btn-gold font-black py-3 rounded-xl shadow-lg active:scale-95 transition text-lg">Upgrade Level</button>
+        </div>
+    </div>
+
+    <div id="modal-records" class="modal-content w-full max-w-sm bg-gray-900 border border-gray-700 rounded-3xl p-6 hidden relative text-white shadow-2xl max-h-[80vh] flex flex-col">
+        <i class="fas fa-arrow-left absolute top-5 left-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="showModal('profileMenu')"></i>
+        <h3 class="font-black text-lg text-center mb-4 text-yellow-400" id="generic-records-title">RECORD</h3>
+        <div id="generic-records-list" class="flex-1 overflow-y-auto space-y-2 no-scrollbar"></div>
+    </div>
+
+    <div id="modal-bethistory" class="modal-content w-full max-w-sm bg-gray-900 border border-gray-700 rounded-3xl p-6 hidden relative text-white shadow-2xl max-h-[80vh] flex flex-col">
+        <i class="fas fa-arrow-left absolute top-5 left-5 text-gray-400 text-xl cursor-pointer hover:text-white" onclick="showModal('profileMenu')"></i>
+        <h3 class="font-black text-xl text-center mb-6 text-yellow-400">Betting History</h3>
+        <div id="bet-history-list" class="flex-1 overflow-y-auto space-y-3 no-scrollbar"></div>
+    </div>
+    
+    <!-- GAMES PLAY WINDOWS -->
+    <div id="modal-skycrash" class="modal-content w-full max-w-md bg-gray-900 rounded-3xl p-4 hidden border border-yellow-600 relative h-[80vh] flex flex-col shadow-[0_0_50px_rgba(212,175,55,0.3)]">
+        <i class="fas fa-times absolute top-3 right-3 text-white text-xl cursor-pointer z-10 bg-black/50 hover:bg-red-500 w-8 h-8 flex items-center justify-center rounded-full transition" onclick="closeModal()"></i>
+        <div class="flex justify-between items-center mb-2 px-2"><h3 class="text-yellow-400 font-black text-xl"><i class="fas fa-rocket"></i> CrashX</h3><span class="text-xs bg-black px-3 py-1.5 rounded-lg text-white font-bold border border-yellow-500/50">Bal: ৳<span class="game-bal">0.00</span></span></div>
+        <div class="relative w-full h-48 bg-gradient-to-b from-gray-800 to-black rounded-2xl overflow-hidden border border-yellow-600/50 flex items-center justify-center shadow-inner">
+            <div id="sky-crash-msg" class="absolute inset-0 flex items-center justify-center text-4xl font-black text-red-500 hidden opacity-0 transition-opacity bg-black/80 z-20 drop-shadow-md">CRASHED!</div>
+            <div id="sky-multiplier" class="text-5xl font-black text-white z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">1.00x</div>
+            <i class="fas fa-rocket text-yellow-500/20 absolute text-8xl left-10 bottom-10 floating"></i>
+        </div>
+        <div class="mt-4 bg-gray-800 p-4 rounded-2xl border border-gray-700 shrink-0 shadow-lg">
+            <input type="number" id="sky-bet" placeholder="Bet Amount (৳)" class="w-full bg-gray-900 text-yellow-400 font-bold border border-gray-600 rounded-xl px-4 py-3.5 text-center outline-none text-lg mb-3 shadow-inner focus:border-yellow-500">
+            <button id="sky-btn-bet" onclick="startSkyCrash()" class="w-full btn-gold rounded-xl py-4 text-xl active:scale-95 transition shadow-[0_0_15px_rgba(212,175,55,0.4)]">PLACE BET</button>
+            <button id="sky-btn-cashout" onclick="cashOutSkyCrash()" class="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white font-black rounded-xl py-4 text-xl active:scale-95 transition hidden animate-pulse shadow-[0_0_20px_rgba(16,185,129,0.6)]">CASH OUT</button>
+        </div>
+    </div>
+
+    <div id="modal-customgame" class="modal-content w-full max-w-md bg-black rounded-3xl hidden border border-yellow-600 relative h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="absolute top-0 w-full bg-gray-900/80 backdrop-blur z-50 p-3 flex justify-between items-center border-b border-yellow-600/50">
+            <h3 class="text-yellow-400 font-bold uppercase tracking-wider" id="custom-game-title">Game</h3>
+            <i class="fas fa-times text-white text-xl cursor-pointer hover:text-red-500 transition" onclick="closeModal()"></i>
+        </div>
+        <div id="custom-game-container" class="w-full h-full overflow-y-auto pt-14 text-white"></div>
+    </div>
+</div>
+
+<!-- LIVE CHAT MODAL -->
+<div id="live-chat-modal" class="fixed inset-0 bg-black/80 z-[1000] hidden flex flex-col items-center justify-end p-2 transition-opacity">
+    <div class="bg-gray-900 border border-yellow-600/50 rounded-t-3xl rounded-b-xl w-full max-w-[480px] h-[80vh] flex flex-col relative shadow-2xl overflow-hidden">
+        <div class="bg-theme-gold p-4 flex justify-between items-center shrink-0">
+            <h3 class="font-black text-black"><i class="fas fa-headset mr-2"></i> Premium Support</h3>
+            <button onclick="closeLiveChat()" class="text-black hover:text-gray-800 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chat-msg-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#0a0a0a] flex flex-col">
+            <div class="self-start bg-gray-800 text-white px-4 py-2 rounded-2xl rounded-tl-none max-w-[80%] border border-gray-700 text-sm">Welcome to Premium Support! How can we assist you?</div>
+        </div>
+        <div class="p-3 bg-gray-900 border-t border-gray-800 flex gap-2 shrink-0">
+            <input type="text" id="chat-input" placeholder="Type message..." class="flex-1 bg-black text-white rounded-full px-4 py-2 outline-none border border-gray-700 text-sm focus:border-yellow-500">
+            <button onclick="sendChatMessage()" class="bg-yellow-600 text-black w-10 h-10 rounded-full flex items-center justify-center hover:bg-yellow-500 transition"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PIN MODAL -->
+<div id="admin-pin-modal" class="fixed inset-0 bg-black/95 z-[9999] hidden flex items-center justify-center p-4">
+    <div class="bg-gray-900 border border-gray-700 p-6 rounded-2xl w-full max-w-xs shadow-2xl relative">
+        <i class="fas fa-times absolute top-3 right-3 text-gray-400 cursor-pointer text-xl hover:text-white" onclick="document.getElementById('admin-pin-modal').classList.add('hidden')"></i>
+        <h3 class="text-center text-yellow-500 text-xs font-bold mb-4">ROOT ACCESS</h3>
+        <input type="password" id="admin-secret-pin" class="w-full bg-black border border-gray-600 text-white text-center text-2xl tracking-widest py-3 rounded-lg outline-none focus:border-yellow-500" placeholder="* * * * *">
+        <button onclick="checkAdminPin()" class="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 mt-4 rounded-lg transition border border-gray-700">ENTER SYSTEM</button>
+    </div>
+</div>
+
+<!-- ================= NEW ADVANCED ADMIN MASTER PANEL ================= -->
+<div id="admin-panel" class="fixed inset-0 bg-gray-900 z-[600] hidden flex flex-col text-white max-w-[480px] mx-auto shadow-2xl">
+    <div class="bg-gradient-to-r from-red-900 to-black p-4 flex justify-between items-center border-b border-red-800 shrink-0">
+        <h2 class="font-black text-xl tracking-wider text-red-500"><i class="fas fa-terminal mr-2"></i>ADMIN PANEL</h2>
+        <button onclick="closeAdminPanel()" class="bg-red-900/50 px-4 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 hover:bg-red-800 transition">Exit</button>
+    </div>
+    
+    <div class="flex border-b border-gray-800 bg-black shrink-0 overflow-x-auto no-scrollbar">
+        <button class="px-4 py-3 text-[11px] uppercase font-bold text-red-400 border-b-2 border-red-500 admin-tab-btn whitespace-nowrap" onclick="switchAdminTab('dashboard', this)">System</button>
+        <button class="px-4 py-3 text-[11px] uppercase font-bold text-gray-400 admin-tab-btn whitespace-nowrap" onclick="switchAdminTab('users', this)">Users</button>
+        <button class="px-4 py-3 text-[11px] uppercase font-bold text-gray-400 admin-tab-btn whitespace-nowrap" onclick="switchAdminTab('transactions', this)">Requests</button>
+        <button class="px-4 py-3 text-[11px] uppercase font-bold text-gray-400 admin-tab-btn whitespace-nowrap" onclick="switchAdminTab('games', this)">Games Engine</button>
+        <button class="px-4 py-3 text-[11px] uppercase font-bold text-gray-400 admin-tab-btn whitespace-nowrap" onclick="switchAdminTab('rewards', this)">Rewards</button>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto space-y-4 pb-10 no-scrollbar relative bg-[#050505]">
+        
+        <!-- Dashboard & System -->
+        <div id="admin-tab-dashboard" class="admin-tab-content">
+            <div class="bg-gray-800 p-4 rounded-xl border border-green-800/50 mb-4 flex justify-between items-center">
+                <span class="text-sm font-bold text-gray-300">Server Status:</span>
+                <span class="bg-green-600/30 text-green-400 px-3 py-1 rounded text-xs font-black border border-green-500/50 animate-pulse"><i class="fas fa-circle"></i> ONLINE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 text-center"><p class="text-xs text-gray-400 font-bold">Total Users</p><h1 class="text-3xl font-black mt-1 text-yellow-400" id="admin-stat-users">0</h1></div>
+                <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 text-center"><p class="text-xs text-gray-400 font-bold">Total Net Profit</p><h1 class="text-xl font-black mt-1 text-green-400">৳ <span id="admin-stat-profit">0</span></h1></div>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-xl border border-red-800/50 mb-4 shadow-lg">
+                <h3 class="text-sm font-bold text-red-400 mb-3"><i class="fas fa-sliders-h"></i> System Controls</h3>
+                
+                <label class="text-[10px] text-gray-400 uppercase font-bold">Global Win Rate (%)</label>
+                <input type="number" id="admin-win-rate" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3 mt-1" placeholder="e.g. 60">
+                
+                <label class="text-[10px] text-gray-400 uppercase font-bold">Fake Online Players Base</label>
+                <input type="number" id="admin-fake-players" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3 mt-1" placeholder="e.g. 2845">
+                
+                <button onclick="saveSystemSettings()" class="w-full bg-red-700 hover:bg-red-600 text-white font-bold py-2 rounded-lg text-sm transition">Update System Configurations</button>
+            </div>
+
+            <div class="bg-gray-800 p-4 rounded-xl border border-blue-800/50 shadow-lg">
+                <h3 class="text-sm font-bold text-blue-400 mb-3"><i class="fas fa-wallet"></i> Edit Deposit Info</h3>
+                <input type="text" id="admin-set-dep-num" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-2" placeholder="Agent Number">
+                <input type="text" id="admin-set-dep-title" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3" placeholder="Bonus Text (e.g. 69% Bonus)">
+                <button onclick="saveDepositSettings()" class="w-full bg-blue-700 hover:bg-blue-600 text-white font-bold py-2 rounded-lg text-sm transition">Update Info</button>
+            </div>
+        </div>
+
+        <!-- Users Controls (Ban, Edit Wallet) -->
+        <div id="admin-tab-users" class="admin-tab-content hidden">
+            <h3 class="font-bold text-green-400 mb-3 border-b border-gray-700 pb-2">Total Users: <span id="admin-total-users-cnt" class="text-white">0</span></h3>
+            <div id="admin-users-list" class="space-y-3"></div>
+        </div>
+        
+        <!-- Transactions & History -->
+        <div id="admin-tab-transactions" class="admin-tab-content hidden">
+            <div id="admin-pending-list" class="space-y-3 mb-6"></div>
+            <h3 class="font-bold text-yellow-400 mb-3 border-b border-gray-700 pb-2">Recent History</h3>
+            <div id="admin-history-list" class="space-y-3"></div>
+        </div>
+        
+        <!-- NEW Game Engine Management -->
+        <div id="admin-tab-games" class="admin-tab-content hidden">
+            <!-- App UI Settings -->
+            <div class="bg-gray-800 p-4 rounded-xl border border-orange-800/50 mb-4 shadow-lg">
+                <h3 class="text-sm font-bold text-orange-400 mb-2"><i class="fas fa-video"></i> Home Screen Video Ad</h3>
+                <input type="text" id="admin-video-ad" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3" placeholder="e.g. https://...video.mp4">
+                <button onclick="saveVideoAd()" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 rounded-lg text-sm transition">Update Video Ad</button>
+            </div>
+
+            <!-- Advanced Custom Game Addition -->
+            <div class="bg-gray-800 p-4 rounded-xl border border-green-800/50 mb-4 shadow-lg">
+                <h3 class="text-sm font-bold text-green-400 mb-3"><i class="fas fa-gamepad"></i> Add / Configure HTML Game</h3>
+                
+                <input type="text" id="admin-game-name" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-2" placeholder="Game Name">
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Game Icon</label>
+                <input type="file" id="admin-game-icon" accept="image/*" class="w-full bg-gray-900 border border-gray-600 text-gray-400 rounded-lg py-2 px-3 outline-none text-sm mb-2 file:bg-green-600 file:border-none file:text-white file:px-3 file:py-1 file:rounded file:mr-2 file:font-bold cursor-pointer">
+                
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                    <div><label class="text-[9px] text-gray-400 font-bold uppercase">RTP %</label><input type="number" id="admin-game-rtp" class="w-full bg-gray-900 border border-gray-600 text-white rounded py-2 px-2 text-xs" value="95"></div>
+                    <div>
+                        <label class="text-[9px] text-gray-400 font-bold uppercase">Status</label>
+                        <select id="admin-game-status" class="w-full bg-gray-900 border border-gray-600 text-white rounded py-2 px-2 text-xs">
+                            <option value="active">Active</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                    <div><label class="text-[9px] text-gray-400 font-bold uppercase">Min Bet</label><input type="number" id="admin-game-min" class="w-full bg-gray-900 border border-gray-600 text-white rounded py-2 px-2 text-xs" value="10"></div>
+                    <div><label class="text-[9px] text-gray-400 font-bold uppercase">Max Bet</label><input type="number" id="admin-game-max" class="w-full bg-gray-900 border border-gray-600 text-white rounded py-2 px-2 text-xs" value="5000"></div>
+                </div>
+
+                <div class="flex gap-2 mb-3 mt-2">
+                    <label class="flex items-center text-[10px] gap-1 cursor-pointer"><input type="checkbox" id="admin-game-live" class="accent-red-500"> LIVE Badge</label>
+                    <label class="flex items-center text-[10px] gap-1 cursor-pointer"><input type="checkbox" id="admin-game-hot" class="accent-yellow-500"> HOT Tag</label>
+                </div>
+
+                <textarea id="admin-game-html" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-mono mb-3 h-20" placeholder="Paste ZIP/HTML Code Here..."></textarea>
+                <button onclick="addNewGame()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-2 rounded-lg text-sm transition">Install Game</button>
+            </div>
+
+            <div id="admin-games-list" class="space-y-2 mb-4"></div>
+
+            <!-- Banner Setup -->
+            <div class="bg-gray-800 p-4 rounded-xl border border-blue-800/50 shadow-lg">
+                <h3 class="text-sm font-bold text-blue-400 mb-3"><i class="fas fa-image"></i> Add Banner</h3>
+                <input type="text" id="admin-banner-text" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-2" placeholder="Banner Title">
+                <input type="text" id="admin-banner-desc" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-2" placeholder="Banner Subtitle">
+                <label class="text-[10px] text-gray-400 font-bold uppercase ml-1 block mb-1">Banner Image</label>
+                <input type="file" id="admin-banner-img" accept="image/*" class="w-full bg-gray-900 border border-gray-600 text-gray-400 rounded-lg py-2 px-3 outline-none text-sm mb-3 file:bg-blue-600 file:border-none file:text-white file:px-3 file:py-1 file:rounded file:mr-2 file:font-bold cursor-pointer">
+                <button onclick="addNewBanner()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 rounded-lg text-sm transition">Add Banner</button>
+            </div>
+        </div>
+
+        <!-- Rewards -->
+        <div id="admin-tab-rewards" class="admin-tab-content hidden">
+            <div class="bg-gray-800 p-4 rounded-xl border border-purple-800/50 mb-4">
+                <h3 class="text-sm font-bold text-purple-400 mb-3"><i class="fas fa-paper-plane"></i> Send Direct Reward</h3>
+                <input type="text" id="admin-rw-phone" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-2" placeholder="User Phone Number">
+                <input type="number" id="admin-rw-amount" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3" placeholder="Amount (৳)">
+                <button onclick="sendAdminReward()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 rounded-lg text-sm transition">Send Reward</button>
+            </div>
+
+            <div class="bg-gray-800 p-4 rounded-xl border border-yellow-800/50 mb-4">
+                <h3 class="text-sm font-bold text-yellow-400 mb-3"><i class="fas fa-ticket-alt"></i> Create Promo Code</h3>
+                <div class="flex gap-2 mb-2">
+                    <input type="text" id="admin-promo-code" class="w-1/2 bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold uppercase" placeholder="Code">
+                    <input type="number" id="admin-promo-amount" class="w-1/2 bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold" placeholder="Amount">
+                </div>
+                <input type="number" id="admin-promo-uses" class="w-full bg-gray-900 border border-gray-600 text-white rounded-lg py-2 px-3 outline-none text-sm font-bold mb-3" placeholder="Max Allowed Uses">
+                <button onclick="createPromoCode()" class="w-full bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-2 rounded-lg text-sm transition">Generate Promo</button>
+            </div>
+            
+            <h3 class="font-bold text-gray-400 mb-2 border-b border-gray-700 pb-1 text-sm">Reward History</h3>
+            <div id="admin-reward-history" class="space-y-2"></div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-black px-6 py-3 rounded-full shadow-[0_0_20px_rgba(212,175,55,0.6)] z-[4000] transition-all duration-300 opacity-0 pointer-events-none text-sm font-black whitespace-nowrap border-2 border-yellow-300 flex items-center gap-2"><i class="fas fa-info-circle text-black"></i> <span id="toast-msg"></span></div>
+
+<script>
+    // ==========================================
+    // DATABASE & INITIALIZATION 
+    // ==========================================
+    let registeredUsers = JSON.parse(localStorage.getItem('3lbn_users')) ||[];
+    let allTransactions = JSON.parse(localStorage.getItem('3lbn_trx')) ||[];
+    let chatMessages = JSON.parse(localStorage.getItem('3lbn_chats')) ||[];
+    let adminRewards = JSON.parse(localStorage.getItem('3lbn_admin_rewards')) ||[];
+    let promoCodes = JSON.parse(localStorage.getItem('3lbn_promos')) ||[];
+    let appBanners = JSON.parse(localStorage.getItem('3lbn_banners')) ||[{ id: 1, type: 'gradient', bg: 'from-yellow-600 to-yellow-800', text: '69% BONUS', desc: 'Premium Lifetime Offer!' }];
+    
+    // Advanced Game Data Structure Config
+    let appGamesList = JSON.parse(localStorage.getItem('3lbn_games')) ||[
+        { id: 'skycrash', type: 'internal', name: 'Premium CrashX', icon: 'fa-rocket', isFa: true, style: 'from-gray-800 to-black', text: 'Hot', isPopular: true, isLive: true, rtp: 96, minBet: 10, maxBet: 5000, maintenance: false }
+    ];
+    
+    let depositSettings = JSON.parse(localStorage.getItem('3lbn_settings')) || { title: "প্রথম ডিপোজিট বোনাস 69%", agentNumber: "01711223344" };
+    let adminSettings = JSON.parse(localStorage.getItem('3lbn_admin_settings')) || { winRate: 60, videoAd: '', fakePlayers: 2845 };
+    let currentUser = null; 
+
+    function saveDB() {
+        localStorage.setItem('3lbn_users', JSON.stringify(registeredUsers));
+        localStorage.setItem('3lbn_trx', JSON.stringify(allTransactions));
+        localStorage.setItem('3lbn_chats', JSON.stringify(chatMessages));
+        localStorage.setItem('3lbn_settings', JSON.stringify(depositSettings));
+        localStorage.setItem('3lbn_admin_settings', JSON.stringify(adminSettings));
+        localStorage.setItem('3lbn_admin_rewards', JSON.stringify(adminRewards));
+        localStorage.setItem('3lbn_promos', JSON.stringify(promoCodes));
+        localStorage.setItem('3lbn_banners', JSON.stringify(appBanners));
+        localStorage.setItem('3lbn_games', JSON.stringify(appGamesList));
+    }
+
+    window.onload = () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.get('ref')) { document.getElementById('reg-ref').value = urlParams.get('ref'); toggleAuth('signup'); }
+        let savedLogin = JSON.parse(localStorage.getItem('3lbn_saved_login'));
+        if(savedLogin) { document.getElementById('login-phone').value = savedLogin.phone; document.getElementById('login-pass').value = savedLogin.pass; }
+
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen'); splash.classList.add('opacity-0');
+            setTimeout(() => { splash.classList.add('hidden'); document.getElementById('auth-screen').classList.remove('hidden'); setTimeout(() => document.getElementById('auth-screen').classList.remove('opacity-0'), 50); }, 700);
+        }, 3000); 
+        
+        renderHomeVideo();
+        setInterval(updateFakePlayers, 15000); 
+    };
+
+    function updateFakePlayers() {
+        let base = parseInt(adminSettings.fakePlayers) || 2845;
+        let randomFluctuation = Math.floor(Math.random() * 50) - 25; 
+        document.getElementById('live-players').innerText = (base + randomFluctuation).toLocaleString();
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+        let input = document.getElementById(inputId); let icon = document.getElementById(iconId);
+        if (input.type === "password") { input.type = "text"; icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); } 
+        else { input.type = "password"; icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+    }
+
+    function showToast(msg) {
+        if(navigator.vibrate) navigator.vibrate(50);
+        const toast = document.getElementById('toast'); document.getElementById('toast-msg').innerText = msg;
+        toast.classList.remove('opacity-0', 'scale-90', '-translate-y-5'); toast.classList.add('scale-100', 'translate-y-0');
+        setTimeout(() => toast.classList.add('opacity-0', 'scale-90', '-translate-y-5'), 2500);
+    }
+
+    // ================== AUTHENTICATION ==================
+    function toggleAuth(type) { document.getElementById('login-section').classList.toggle('hidden', type === 'signup'); document.getElementById('signup-section').classList.toggle('hidden', type === 'login'); }
+
+    function handleSignup() {
+        let name = document.getElementById('reg-name').value.trim(); let phone = document.getElementById('reg-phone').value.trim(); let pass = document.getElementById('reg-pass').value.trim(); let ref = document.getElementById('reg-ref').value.trim();
+        if(!name || !phone || !pass) return showToast("Please fill all fields!"); if(pass.length < 6) return showToast("Password min 6 chars!"); if(registeredUsers.find(u => u.phone === phone)) return showToast("Phone already registered!");
+        
+        // Extended User Data Schema
+        let newUser = { name, phone, password: pass, balance: 0.00, bonusBalance: 0.00, isBanned: false, vip: 0, firstDepositDone: false, turnoverRequired: 0.0, currentTurnover: 0.0, totalDeposit: 0.0, totalBet: 0.0, savedNumbers:[], pendingClaims: 0, totalInvited: 0, lastDailyClaim: null };
+        if(ref) { let refUser = registeredUsers.find(u => u.phone === ref); if(refUser) { refUser.pendingClaims = (refUser.pendingClaims || 0) + 1; refUser.totalInvited = (refUser.totalInvited || 0) + 1; newUser.balance += 9; } }
+        
+        registeredUsers.push(newUser); saveDB(); showToast("Account Created!"); localStorage.setItem('3lbn_saved_login', JSON.stringify({phone: phone, pass: pass})); 
+        loginUser(newUser);
+    }
+
+    function handleLogin() {
+        let phone = document.getElementById('login-phone').value.trim(); let pass = document.getElementById('login-pass').value.trim();
+        let user = registeredUsers.find(u => u.phone === phone && u.password === pass);
+        if(user) { 
+            if(user.isBanned) return showToast("Account Suspended! Contact Support.");
+            localStorage.setItem('3lbn_saved_login', JSON.stringify({phone: phone, pass: pass})); loginUser(user); showToast("Welcome to Premium Casino!"); 
+        } else { showToast("Invalid Number or Password!"); }
+    }
+
+    function loginUser(user) {
+        currentUser = user; 
+        if(!currentUser.bonusBalance) currentUser.bonusBalance = 0; // Legacy fix
+        if(document.getElementById('tab-agent-code')) document.getElementById('tab-agent-code').value = window.location.origin + window.location.pathname + "?ref=" + user.phone; 
+        syncProfileUI(); updateBalances(); renderUserHistory(); renderBetHistory(); renderBanners(); renderGames(); applyDepositSettingsToUI();
+        document.getElementById('auth-screen').classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => document.getElementById('auth-screen').classList.add('hidden'), 500);
+        updateFakePlayers();
+    }
+
+    function logoutUser() {
+        currentUser = null; closeModal();
+        let authScreen = document.getElementById('auth-screen'); authScreen.classList.remove('hidden');
+        setTimeout(() => authScreen.classList.remove('opacity-0', 'pointer-events-none'), 50); toggleAuth('login');
+        let savedLogin = JSON.parse(localStorage.getItem('3lbn_saved_login'));
+        if(savedLogin) { document.getElementById('login-phone').value = savedLogin.phone; document.getElementById('login-pass').value = savedLogin.pass; }
+        showToast("Logged out safely.");
+    }
+
+    // ================== UI / LOGIC ==================
+    function saveUserProfile() {
+        let newName = document.getElementById('edit-profile-name').value.trim(); let oldPass = document.getElementById('edit-profile-oldpass').value; let newPass = document.getElementById('edit-profile-newpass').value;
+        if(!oldPass || oldPass !== currentUser.password) return showToast("Incorrect Old Password!");
+        let changed = false;
+        if(newName && newName !== currentUser.name) { currentUser.name = newName; changed = true; }
+        if(newPass) { if(newPass.length < 6) return showToast("Password min 6 chars!"); currentUser.password = newPass; localStorage.setItem('3lbn_saved_login', JSON.stringify({phone: currentUser.phone, pass: newPass})); changed = true; }
+        if(changed) { saveDB(); syncProfileUI(); document.getElementById('edit-profile-oldpass').value = ''; document.getElementById('edit-profile-newpass').value = ''; showToast("Profile Updated!"); closeModal(); } 
+        else { showToast("No changes made."); }
+    }
+
+    function getVipReq(level) { if(level === 0) return { dep: 0, bet: 0 }; return { dep: level * 700, bet: level * 3000 }; }
+    function syncProfileUI() {
+        if(!currentUser) return;
+        document.getElementById('wallet-profile-name').innerText = currentUser.name; document.getElementById('menu-profile-name').innerText = currentUser.name;
+        document.getElementById('ui-vip-level').innerText = currentUser.vip; document.getElementById('menu-vip-level').innerText = currentUser.vip;
+        if(document.getElementById('agent-pending-claims')) { document.getElementById('agent-pending-claims').innerText = (currentUser.pendingClaims || 0) * 10; }
+        document.getElementById('ui-cur-turn').innerText = currentUser.currentTurnover.toFixed(0); document.getElementById('ui-req-turn').innerText = currentUser.turnoverRequired.toFixed(0);
+        let tPct = currentUser.turnoverRequired > 0 ? (currentUser.currentTurnover / currentUser.turnoverRequired)*100 : 100; if(tPct > 100) tPct = 100;
+        document.getElementById('ui-turnover-bar').style.width = tPct + '%'; if(tPct >= 100) document.getElementById('ui-turnover-bar').classList.replace('bg-yellow-500', 'bg-green-500');
+        let curDep = currentUser.totalDeposit || 0; let curBet = currentUser.totalBet || 0; let nextVip = currentUser.vip + 1;
+        if(nextVip <= 30) {
+            let req = getVipReq(nextVip); document.getElementById('vip-display-lvl').innerText = currentUser.vip; document.getElementById('vip-next-lvl').innerText = nextVip;
+            document.getElementById('vip-cur-dep').innerText = curDep; document.getElementById('vip-req-dep').innerText = req.dep;
+            document.getElementById('vip-cur-bet').innerText = curBet; document.getElementById('vip-req-bet').innerText = req.bet; document.getElementById('vip-upgrade-bonus').innerText = nextVip * 100;
+            let dPct = (curDep / req.dep) * 100; if(dPct > 100) dPct = 100; let bPct = (curBet / req.bet) * 100; if(bPct > 100) bPct = 100;
+            document.getElementById('vip-bar-dep').style.width = dPct + '%'; document.getElementById('vip-bar-bet').style.width = bPct + '%';
+        } else { document.getElementById('vip-next-lvl').innerText = "MAX"; }
+    }
+
+    function upgradeVIP() {
+        let next = currentUser.vip + 1; if(next > 30) return showToast("Max VIP Reached!");
+        let req = getVipReq(next); let curDep = currentUser.totalDeposit || 0; let curBet = currentUser.totalBet || 0;
+        if(curDep >= req.dep && curBet >= req.bet) { currentUser.vip = next; let bonus = next * 100; currentUser.balance += bonus; saveDB(); updateBalances(); syncProfileUI(); showToast(`Upgraded to VIP ${next}! Received ৳${bonus}`); } else { showToast(`Incomplete requirements!`); }
+    }
+
+    function updateBalances() {
+        if(!currentUser) return; 
+        let fmt = currentUser.balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        let bonusFmt = (currentUser.bonusBalance || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        document.getElementById('header-balance').innerText = fmt; document.getElementById('display-balance').innerText = fmt; 
+        if(document.getElementById('display-bonus')) document.getElementById('display-bonus').innerText = bonusFmt;
+        document.querySelectorAll('.game-bal').forEach(el => el.innerText = fmt); saveDB(); 
+    }
+
+    function switchTab(tabId, el) { document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active')); document.getElementById('tab-' + tabId).classList.add('active'); document.querySelectorAll('.nav-item').forEach(n => { n.classList.remove('theme-text'); n.classList.add('text-gray-500'); }); if(el) { el.classList.remove('text-gray-500'); el.classList.add('theme-text'); } }
+    
+    function showModal(id) { 
+        if(id === 'deposit' && currentUser && !currentUser.firstDepositDone) document.getElementById('first-dep-banner').classList.remove('hidden'); 
+        if(id === 'withdraw' && currentUser) populateWithdrawMethods(); 
+        if(id === 'rewardcenter') renderUserRewards(); 
+        if(id === 'editprofile') document.getElementById('edit-profile-name').value = currentUser.name;
+        if(id === 'luckyspin') document.getElementById('spin-result').innerText = 'Win Huge Prizes!';
+        syncProfileUI(); document.getElementById('modal-overlay').classList.remove('hidden'); document.querySelectorAll('.modal-content').forEach(m => m.classList.add('hidden')); document.getElementById('modal-' + id).classList.remove('hidden'); 
+    }
+    
+    function closeModal() { 
+        document.getElementById('modal-overlay').classList.add('hidden'); 
+        let homeVid = document.getElementById('home-ad-video');
+        if(homeVid && !document.getElementById('home-video-container').classList.contains('hidden')) { homeVid.play().catch(e=>console.log("Autoplay issue")); }
+    }
+    function copyCreds(text, type) { navigator.clipboard.writeText(text); showToast(`${type} Copied!`); }
+
+    function claimDailyTask() {
+        if(!currentUser) return; let today = new Date().toDateString(); if(currentUser.lastDailyClaim === today) return showToast("Already claimed today!");
+        currentUser.balance += 1; currentUser.lastDailyClaim = today; saveDB(); updateBalances(); closeModal(); showToast("Claimed ৳1 Daily Bonus!");
+    }
+    function claimReferralBonus() {
+        if(!currentUser || currentUser.pendingClaims <= 0) return showToast("No claims available!");
+        let amount = currentUser.pendingClaims * 10; currentUser.balance += amount; currentUser.pendingClaims = 0; saveDB(); updateBalances(); syncProfileUI(); showToast(`Claimed ৳${amount}`);
+    }
+
+    function processTransfer() {
+        let phone = document.getElementById('transfer-phone').value.trim();
+        let amt = parseFloat(document.getElementById('transfer-amount').value);
+        if(!phone || !amt) return showToast("Fill all fields!");
+        if(amt < 10) return showToast("Minimum Transfer ৳10");
+        if(currentUser.balance < amt) return showToast("Insufficient Balance!");
+        if(phone === currentUser.phone) return showToast("Cannot transfer to yourself!");
+        
+        let recipient = registeredUsers.find(u => u.phone === phone);
+        if(!recipient) return showToast("User not found!");
+        
+        currentUser.balance -= amt;
+        recipient.balance += amt;
+        
+        allTransactions.unshift({ id: Date.now(), userId: currentUser.phone, type: 'transfer_out', amount: amt, to: phone, date: new Date().toLocaleString() });
+        allTransactions.unshift({ id: Date.now()+1, userId: phone, type: 'transfer_in', amount: amt, from: currentUser.phone, date: new Date().toLocaleString() });
+        
+        saveDB(); updateBalances(); closeModal(); showToast(`৳${amt} Transferred to ${phone}!`);
+        document.getElementById('transfer-phone').value = ''; document.getElementById('transfer-amount').value = '';
+    }
+
+    function startLuckySpin() {
+        if(currentUser.balance < 10) return showToast("Insufficient Balance! Need ৳10");
+        currentUser.balance -= 10; updateBalances();
+        let wheel = document.getElementById('spin-wheel');
+        wheel.classList.add('wheel-spin-anim');
+        document.getElementById('spin-result').innerText = 'Spinning...';
+        
+        setTimeout(() => {
+            wheel.classList.remove('wheel-spin-anim');
+            let wins =[0, 5, 10, 20, 50, 100];
+            let winAmt = wins[Math.floor(Math.random() * wins.length)];
+            if(winAmt > 0) { currentUser.balance += winAmt; saveDB(); updateBalances(); document.getElementById('spin-result').innerText = `You won ৳${winAmt}!`; showToast(`Won ৳${winAmt}!`); }
+            else { document.getElementById('spin-result').innerText = `Better luck next time!`; showToast("No win this time."); }
+        }, 4000);
+    }
+
+    function renderUserRewards() {
+        if(!currentUser) return; let myRewards = adminRewards.filter(r => r.phone === currentUser.phone && !r.claimed); let list = document.getElementById('direct-rewards-list');
+        if(myRewards.length === 0) { list.innerHTML = `<p class="text-sm text-gray-500 text-center py-4 font-bold">No pending rewards.</p>`; return; }
+        let html = ''; myRewards.forEach(r => { html += `<div class="bg-gradient-to-r from-gray-800 to-gray-700 p-4 rounded-xl border border-yellow-500/30 flex justify-between items-center shadow-lg"><div><p class="text-xs text-yellow-300 font-bold mb-1">Admin Gift</p><h3 class="text-xl font-black text-white">৳${r.amount}</h3></div><button onclick="claimDirectReward(${r.id})" class="btn-gold py-2 px-4 rounded-lg shadow text-sm">Claim</button></div>`; }); list.innerHTML = html;
+    }
+    function claimDirectReward(id) { let r = adminRewards.find(x => x.id === id); if(!r || r.claimed) return showToast("Already claimed!"); r.claimed = true; currentUser.balance += parseFloat(r.amount); saveDB(); updateBalances(); renderUserRewards(); showToast(`Claimed ৳${r.amount} Reward!`); }
+    function claimPromoCode() {
+        let code = document.getElementById('promo-code-input').value.trim().toUpperCase(); if(!code) return showToast("Enter a promo code!");
+        let promo = promoCodes.find(p => p.code === code); if(!promo) return showToast("Invalid Promo Code!"); if(promo.uses <= 0) return showToast("Expired!");
+        if(!currentUser.usedPromos) currentUser.usedPromos =[]; if(currentUser.usedPromos.includes(code)) return showToast("Already used!");
+        promo.uses -= 1; currentUser.usedPromos.push(code); currentUser.bonusBalance += parseFloat(promo.amount); saveDB(); updateBalances(); document.getElementById('promo-code-input').value = ''; showToast(`Promo Applied! Received ৳${promo.amount} to Bonus`);
+    }
+
+    // ================= TRANSACTIONS =================
+    function processDeposit() {
+        let amt = parseFloat(document.getElementById('dep-amount').value); let trx = document.getElementById('dep-trx').value.trim();
+        if(!amt || amt < 100) return showToast("Min Deposit ৳100"); if(!trx) return showToast("Enter TrxID!"); closeModal();
+        let loader = document.getElementById('global-loader'); document.getElementById('loader-text').innerText = "Sending Request..."; loader.classList.remove('hidden');
+        setTimeout(() => { loader.classList.add('hidden'); allTransactions.unshift({ id: Date.now(), userId: currentUser.phone, userName: currentUser.name, type: 'deposit', amount: amt, trxId: trx, status: 'pending', date: new Date().toLocaleString() }); saveDB(); showToast("Deposit Request Sent!"); document.getElementById('dep-amount').value = ''; document.getElementById('dep-trx').value = ''; renderUserHistory(); }, 1500);
+    }
+    function processWithdraw() {
+        let amt = parseFloat(document.getElementById('with-amount').value); let num = document.getElementById('with-saved-method').value;
+        if(!num) return showToast("Select or add an account first!"); if(!amt || amt < 100) return showToast("Min Withdraw ৳100");
+        if(amt > currentUser.balance) return showToast("Insufficient Balance!"); if(currentUser.currentTurnover < currentUser.turnoverRequired) return showToast("Complete Turnover first!"); closeModal();
+        let loader = document.getElementById('global-loader'); document.getElementById('loader-text').innerText = "Processing..."; loader.classList.remove('hidden');
+        setTimeout(() => { loader.classList.add('hidden'); currentUser.balance -= amt; allTransactions.unshift({ id: Date.now(), userId: currentUser.phone, type: 'withdraw', amount: amt, number: num, status: 'pending', date: new Date().toLocaleString() }); saveDB(); document.getElementById('with-amount').value = ''; showToast("Withdraw Request Sent."); updateBalances(); renderUserHistory(); }, 1500);
+    }
+    function populateWithdrawMethods() { let sel = document.getElementById('with-saved-method'); if(!currentUser.savedNumbers || currentUser.savedNumbers.length === 0) { sel.innerHTML = `<option value="">No Accounts Added</option>`; document.getElementById('inline-add-method').classList.remove('hidden'); } else { let html = ''; currentUser.savedNumbers.forEach(m => { html += `<option value="${m.number}">${m.provider} - ${m.number}</option>`; }); sel.innerHTML = html; document.getElementById('inline-add-method').classList.add('hidden'); } }
+    function savePaymentMethod() { let prov = document.getElementById('new-method-provider').value; let num = document.getElementById('new-method-number').value.trim(); if(!num || num.length < 10) return showToast("Enter valid number!"); if(!currentUser.savedNumbers) currentUser.savedNumbers =[]; currentUser.savedNumbers.push({ provider: prov, number: num }); saveDB(); showToast("Account Saved!"); document.getElementById('new-method-number').value = ''; populateWithdrawMethods(); }
+
+    function renderUserHistory() {
+        if(!currentUser) return; let myTrx = allTransactions.filter(t => t.userId === currentUser.phone &&['deposit','withdraw','transfer_out','transfer_in'].includes(t.type)).slice(0,10); let list = document.getElementById('user-trx-list');
+        if(myTrx.length === 0) return list.innerHTML = `<p class="text-sm text-gray-600 italic text-center py-4">No transactions yet.</p>`;
+        let html = ''; myTrx.forEach(t => { let statusCls = t.status === 'pending' ? 'text-yellow-400' : (t.status === 'approved' || t.type.includes('transfer') ? 'text-green-400' : 'text-red-400'); html += `<div class="bg-gray-800 rounded-xl p-3 border border-gray-700 flex justify-between"><div class="flex flex-col"><span class="text-xs font-bold text-white">${t.type.toUpperCase().replace('_',' ')}</span><span class="text-[9px] text-gray-400">${t.date}</span></div><div class="text-right"><span class="font-black text-yellow-400 text-sm">৳${t.amount}</span><br><span class="text-[9px] font-bold ${statusCls}">${t.status || 'Success'}</span></div></div>`; }); list.innerHTML = html;
+    }
+    function renderBetHistory() {
+        if(!currentUser) return; let myBets = allTransactions.filter(t => t.userId === currentUser.phone && (t.type === 'bet' || t.type === 'win')).slice(0,20); let list = document.getElementById('bet-history-list');
+        if(myBets.length === 0) return list.innerHTML = `<p class="text-sm text-gray-500 text-center mt-5 font-bold">No games played.</p>`;
+        let html = ''; myBets.forEach(t => { let isWin = t.type === 'win'; html += `<div class="bg-gray-800 rounded-lg p-3 border border-gray-700 flex justify-between items-center"><div><span class="text-xs font-bold ${isWin ? 'text-green-400' : 'text-red-400'}">${isWin ? 'WON' : 'BET'}</span><p class="text-[9px] text-gray-400">${t.date}</p></div><p class="font-black ${isWin ? 'text-green-400' : 'text-gray-300'}">৳${t.amount}</p></div>`; }); list.innerHTML = html;
+    }
+
+    // ================= ADMIN SYSTEM =================
+    let tapCount = 0, tapTimer;
+    function tapSecretAdmin() { tapCount++; clearTimeout(tapTimer); if(tapCount >= 5) { tapCount = 0; document.getElementById('admin-pin-modal').classList.remove('hidden'); document.getElementById('admin-secret-pin').value=''; } else tapTimer = setTimeout(() => tapCount = 0, 1000); }
+    function checkAdminPin() { let pin = document.getElementById('admin-secret-pin').value; if(pin === "99781") { document.getElementById('admin-pin-modal').classList.add('hidden'); document.getElementById('admin-panel').classList.remove('hidden'); updateAdminPanel(); } else { showToast("Invalid PIN"); document.getElementById('admin-secret-pin').value=''; } }
+    function closeAdminPanel() { document.getElementById('admin-panel').classList.add('hidden'); }
+    function switchAdminTab(tabId, el) { document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.add('hidden')); document.getElementById('admin-tab-' + tabId).classList.remove('hidden'); document.querySelectorAll('.admin-tab-btn').forEach(b => { b.classList.remove('text-red-400', 'border-b-2', 'border-red-500'); b.classList.add('text-gray-400'); }); el.classList.remove('text-gray-400'); el.classList.add('text-red-400', 'border-b-2', 'border-red-500'); }
+
+    function loginAsUser(phone) { let user = registeredUsers.find(u => u.phone === phone); if(user) { closeAdminPanel(); loginUser(user); showToast("Logged in as " + user.name); } }
+
+    function renderHomeVideo() {
+        let v = adminSettings.videoAd; let c = document.getElementById('home-video-container'); let vid = document.getElementById('home-ad-video');
+        if(v && v.trim() !== '') { vid.src = v; c.classList.remove('hidden'); } else { c.classList.add('hidden'); vid.src = ''; }
+    }
+    function saveVideoAd() { adminSettings.videoAd = document.getElementById('admin-video-ad').value.trim(); saveDB(); renderHomeVideo(); showToast("Video Ad Updated!"); }
+
+    function updateAdminGamesList() {
+        let html = '<h3 class="font-bold text-gray-400 mb-2 border-b border-gray-700 pb-1 text-sm">Manage Games Engine</h3>';
+        appGamesList.forEach(g => { 
+            let status = g.maintenance ? '<span class="text-[9px] text-red-400">Maintenance</span>' : '<span class="text-[9px] text-green-400">Active</span>';
+            html += `<div class="bg-gray-900 p-3 rounded-lg border border-gray-700 mb-2 flex justify-between items-center"><div class="flex flex-col"><span class="text-xs text-white font-bold">${g.name} ${g.id==='skycrash'?'(Default)':''}</span><span class="text-[9px] text-gray-400">RTP: ${g.rtp}% | Min: ৳${g.minBet} | Max: ৳${g.maxBet}</span>${status}</div><div class="flex flex-col gap-1">${g.id !== 'skycrash' ? `<button onclick="deleteGame('${g.id}')" class="bg-red-600 hover:bg-red-500 text-white text-[10px] px-2 py-1 rounded font-bold shadow"><i class="fas fa-trash"></i></button>` : ''}</div></div>`; 
+        });
+        document.getElementById('admin-games-list').innerHTML = html;
+    }
+
+    function updateAdminPanel() {
+        document.getElementById('admin-stat-users').innerText = registeredUsers.length; document.getElementById('admin-total-users-cnt').innerText = registeredUsers.length;
+        document.getElementById('admin-win-rate').value = adminSettings.winRate; document.getElementById('admin-video-ad').value = adminSettings.videoAd || '';
+        document.getElementById('admin-fake-players').value = adminSettings.fakePlayers || 2845;
+        
+        let pending = allTransactions.filter(t => t.status === 'pending'); 
+        let depSum = allTransactions.filter(t=>t.type==='deposit' && t.status==='approved').reduce((a,b)=>a+b.amount,0);
+        let withSum = allTransactions.filter(t=>t.type==='withdraw' && t.status==='approved').reduce((a,b)=>a+b.amount,0);
+        document.getElementById('admin-stat-profit').innerText = (depSum - withSum).toLocaleString();
+        
+        let pList = document.getElementById('admin-pending-list');
+        if(pending.length === 0) pList.innerHTML = '<p class="text-sm text-gray-500 italic">No pending requests.</p>';
+        else { let html = ''; pending.forEach(t => { html += `<div class="bg-gray-900 p-3 rounded-xl border border-gray-600 mb-2"><div class="flex justify-between items-center mb-1"><span class="font-bold text-white text-sm">${t.userId}</span><span class="text-[9px] font-bold px-1.5 py-0.5 bg-gray-800 text-gray-300 rounded">${t.type.toUpperCase()}</span></div><div class="flex justify-between items-center"><span class="text-lg font-black text-white">৳${t.amount}</span><span class="text-[10px] text-gray-400">${t.type==='deposit'?'ID:'+t.trxId : 'Acc:'+t.number}</span></div><div class="flex gap-2 mt-2"><button onclick="adminAction(${t.id}, 'approve')" class="flex-1 bg-green-700 font-bold py-1.5 rounded-lg text-xs">Approve</button><button onclick="adminAction(${t.id}, 'reject')" class="flex-1 bg-red-700 font-bold py-1.5 rounded-lg text-xs">Reject</button></div></div>`; }); pList.innerHTML = html; }
+        
+        let userHtml = ''; registeredUsers.forEach(u => { 
+            let banBtn = u.isBanned ? `<button onclick="toggleBanUser('${u.phone}')" class="bg-green-600 text-white text-[10px] px-2 py-1 rounded">Unban</button>` : `<button onclick="toggleBanUser('${u.phone}')" class="bg-red-600 text-white text-[10px] px-2 py-1 rounded">Ban</button>`;
+            userHtml += `<div class="bg-gray-800 p-3 rounded-xl border border-gray-700 mb-2 ${u.isBanned ? 'opacity-50' : ''}"><div class="flex justify-between items-center"><span class="font-bold text-white text-sm">${u.phone}</span><span class="text-yellow-400 font-black text-sm">৳${u.balance.toFixed(2)}</span></div><div class="flex justify-between items-center mt-2 bg-black/30 p-2 rounded"><span class="text-xs text-red-400 font-mono">Pass: ${u.password}</span><div class="flex gap-1"><button onclick="adminAdjustWallet('${u.phone}')" class="bg-purple-600 text-white text-[10px] px-2 py-1 rounded font-bold transition"><i class="fas fa-coins"></i> ±</button> ${banBtn} <button onclick="loginAsUser('${u.phone}')" class="bg-teal-600 text-white text-[10px] px-2 py-1 rounded font-bold transition">Login</button></div></div></div>`; 
+        }); document.getElementById('admin-users-list').innerHTML = userHtml;
+
+        let histHtml = ''; let filteredHist = [...allTransactions].reverse().filter(t => t.type === 'deposit' || t.type === 'withdraw');
+        if(filteredHist.length === 0) histHtml = '<p class="text-xs text-gray-500">No deposit/withdraw records.</p>';
+        filteredHist.forEach(t => { histHtml += `<div class="bg-gray-800 p-2 rounded-lg border border-gray-700 mb-2 flex justify-between items-center"><div class="text-xs text-gray-300"><span class="text-blue-400 font-bold">${t.userId}</span> <br> <span class="uppercase text-[9px] bg-gray-700 px-1 rounded">${t.type}</span></div><div class="text-right text-sm font-black text-white">৳${t.amount}</div></div>`; }); document.getElementById('admin-history-list').innerHTML = histHtml;
+
+        let rHistHtml = '';[...adminRewards].reverse().forEach(r => { rHistHtml += `<div class="bg-gray-900 p-2 rounded border border-gray-700 mb-1 flex justify-between"><span class="text-xs text-purple-400">Sent ৳${r.amount} to ${r.phone}</span><span class="text-[9px] ${r.claimed ? 'text-green-400':'text-yellow-400'}">${r.claimed?'Claimed':'Pending'}</span></div>`;}); promoCodes.forEach(p => { rHistHtml += `<div class="bg-gray-900 p-2 rounded border border-gray-700 mb-1 flex justify-between"><span class="text-xs text-yellow-400">Promo: ${p.code} (৳${p.amount})</span><span class="text-[10px] text-gray-400">Uses left: ${p.uses}</span></div>`;}); document.getElementById('admin-reward-history').innerHTML = rHistHtml || '<p class="text-xs text-gray-500">No records.</p>';
+        updateAdminGamesList();
+    }
+
+    function saveSystemSettings() { 
+        let wr = parseFloat(document.getElementById('admin-win-rate').value); 
+        if(wr >= 0 && wr <= 100) adminSettings.winRate = wr; else return showToast("Rate 0-100"); 
+        let fp = parseInt(document.getElementById('admin-fake-players').value);
+        if(fp >= 0) adminSettings.fakePlayers = fp;
+        saveDB(); updateFakePlayers(); showToast("System Updated!"); 
+    }
+
+    function toggleBanUser(phone) { let u = registeredUsers.find(x => x.phone === phone); if(u) { u.isBanned = !u.isBanned; saveDB(); updateAdminPanel(); showToast(u.isBanned ? "User Banned" : "User Unbanned"); } }
+    function adminAdjustWallet(phone) { let amtStr = prompt("Enter amount to add (use negative to deduct):", "0"); let amt = parseFloat(amtStr); if(isNaN(amt)) return; let u = registeredUsers.find(x => x.phone === phone); if(u) { u.balance += amt; saveDB(); updateAdminPanel(); showToast(`Wallet Adjusted: ${amt>0?'+':''}${amt}`); } }
+
+    function adminAction(id, action) {
+        let t = allTransactions.find(x => x.id === id); let u = registeredUsers.find(x => x.phone === t.userId);
+        if(action === 'approve') { t.status = 'approved'; if(u && t.type === 'deposit') { let addAmt = t.amount; if(!u.firstDepositDone) { let bonus = t.amount * 0.69; addAmt += bonus; u.firstDepositDone = true; } u.balance += addAmt; u.totalDeposit = (u.totalDeposit || 0) + t.amount; showToast("Approved!"); } else if (t.type === 'withdraw') { showToast("Withdrawal Approved!"); }
+        } else { t.status = 'rejected'; if(u && t.type === 'withdraw') u.balance += t.amount; showToast("Rejected!"); }
+        saveDB(); if(currentUser && currentUser.phone === t.userId) { updateBalances(); renderUserHistory(); syncProfileUI(); } updateAdminPanel();
+    }
+    
+    function applyDepositSettingsToUI() { document.getElementById('display-agent-number').innerText = depositSettings.agentNumber; document.getElementById('user-deposit-title').innerHTML = `<i class="fas fa-gift text-red-600"></i> ${depositSettings.title}`; }
+    function saveDepositSettings() { let num = document.getElementById('admin-set-dep-num').value.trim(); let title = document.getElementById('admin-set-dep-title').value.trim(); if(num) depositSettings.agentNumber = num; if(title) depositSettings.title = title; saveDB(); applyDepositSettingsToUI(); showToast("Settings Updated!"); }
+
+    function sendAdminReward() { let phone = document.getElementById('admin-rw-phone').value.trim(); let amt = parseFloat(document.getElementById('admin-rw-amount').value); if(!phone || !amt) return showToast("Fill all fields"); adminRewards.push({ id: Date.now(), phone: phone, amount: amt, claimed: false }); saveDB(); updateAdminPanel(); showToast(`Reward Sent to ${phone}!`); document.getElementById('admin-rw-phone').value=''; document.getElementById('admin-rw-amount').value=''; }
+    function createPromoCode() { let code = document.getElementById('admin-promo-code').value.trim().toUpperCase(); let amt = parseFloat(document.getElementById('admin-promo-amount').value); let uses = parseInt(document.getElementById('admin-promo-uses').value); if(!code || !amt || !uses) return showToast("Fill all fields"); promoCodes.push({ code, amount: amt, uses }); saveDB(); updateAdminPanel(); showToast(`Promo Code Created!`); }
+
+    function addNewGame() {
+        let name = document.getElementById('admin-game-name').value.trim(); 
+        let iconFile = document.getElementById('admin-game-icon').files[0]; 
+        let htmlCode = document.getElementById('admin-game-html').value.trim();
+        let rtp = parseFloat(document.getElementById('admin-game-rtp').value) || 95;
+        let minBet = parseFloat(document.getElementById('admin-game-min').value) || 10;
+        let maxBet = parseFloat(document.getElementById('admin-game-max').value) || 5000;
+        let status = document.getElementById('admin-game-status').value;
+        let isLive = document.getElementById('admin-game-live').checked;
+        let isPop = document.getElementById('admin-game-hot').checked;
+        let text = isPop ? 'Hot' : 'New';
+
+        if(!name || !htmlCode) return showToast("Fill Name & HTML Code");
+        let processGame = (imgData) => { appGamesList.push({ id: 'ext_'+Date.now(), name, icon: imgData, isFa: false, htmlCode: htmlCode, style: 'from-gray-800 to-black', text: text, isPopular: isPop, isLive: isLive, rtp: rtp, minBet: minBet, maxBet: maxBet, maintenance: status === 'maintenance' }); saveDB(); renderGames(); updateAdminGamesList(); showToast("Game Added/Updated!"); };
+        if(iconFile) { let reader = new FileReader(); reader.onload = (e) => processGame(e.target.result); reader.readAsDataURL(iconFile); } else { processGame('https://cdn-icons-png.flaticon.com/512/808/808439.png'); }
+    }
+    function deleteGame(id) { if(id === 'skycrash') return showToast("Can't delete default!"); appGamesList = appGamesList.filter(g => g.id !== id); saveDB(); renderGames(); updateAdminGamesList(); showToast("Game Deleted!"); }
+
+    function addNewBanner() { 
+        let text = document.getElementById('admin-banner-text').value.trim(); let desc = document.getElementById('admin-banner-desc').value.trim(); let imgFile = document.getElementById('admin-banner-img').files[0];
+        if(!text) return showToast("Fill Title!"); 
+        let processBanner = (imgData) => { appBanners.push({ id: Date.now(), type: 'image', imgData: imgData, text: text, desc: desc }); saveDB(); renderBanners(); showToast("Banner Added!"); document.getElementById('admin-banner-text').value = ''; document.getElementById('admin-banner-desc').value = ''; document.getElementById('admin-banner-img').value = ''; }
+        if(imgFile) { let reader = new FileReader(); reader.onload = (e) => processBanner(e.target.result); reader.readAsDataURL(imgFile); } 
+        else { appBanners.push({ id: Date.now(), type: 'gradient', bg: 'from-yellow-600 to-yellow-800', text: text, desc: desc }); saveDB(); renderBanners(); showToast("Banner Added!"); }
+    }
+
+    function renderBanners() { 
+        let html=''; 
+        appBanners.forEach(b => { 
+            let style = b.type === 'image' && b.imgData ? `background-image: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('${b.imgData}');` : '';
+            let bgClass = b.type === 'gradient' ? `bg-gradient-to-r ${b.bg}` : 'bg-gray-800';
+            html += `<div class="banner-slide rounded-2xl ${bgClass} p-5 relative overflow-hidden border border-yellow-500/50 h-44 flex flex-col justify-center shadow-lg" style="${style}">
+                        <h2 class="text-white font-black text-3xl relative z-10 uppercase drop-shadow-md">${b.text}</h2>
+                        <p class="text-yellow-200 text-xs mt-2 font-bold drop-shadow-md">${b.desc || ''}</p>
+                     </div>`; 
+        }); document.getElementById('banner-slider').innerHTML = html; 
+    }
+    
+    function renderGames() { 
+        let html=''; let allGamesHtml='';
+        appGamesList.forEach(game => { 
+            let iconHtml = game.isFa ? `<i class="fas ${game.icon} text-6xl text-yellow-400 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] floating"></i>` : `<img src="${game.icon}" class="w-16 h-16 object-contain floating">`;
+            let liveBadge = game.isLive ? `<div class="absolute top-2 left-2 bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow z-10 animate-pulse border border-red-800"><i class="fas fa-circle text-[6px]"></i> LIVE</div>` : '';
+            let popBadge = game.isPopular ? `<div class="absolute top-2 right-2 bg-yellow-500 text-black text-[9px] font-black px-1.5 py-0.5 rounded shadow z-10">HOT</div>` : '';
+            let favBtn = `<i class="fas fa-heart text-gray-500 hover:text-red-500 transition cursor-pointer" onclick="event.stopPropagation(); showToast('Added to Favorites!')"></i>`;
+            let maintOverlay = game.maintenance ? `<div class="absolute inset-0 bg-black/80 z-20 flex items-center justify-center backdrop-blur-sm"><span class="text-red-500 font-black border border-red-500 px-2 py-1 rounded bg-black/50 rotate-[-15deg] shadow-lg">MAINTENANCE</span></div>` : '';
+
+            let cardHtml = `<div onclick="${game.maintenance ? '' : `openGame('${game.id}')`}" class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg relative cursor-pointer border border-gray-700 active:scale-95 transition-transform">
+                ${maintOverlay} ${liveBadge} ${popBadge}
+                <div class="w-full h-32 bg-gradient-to-tr ${game.style} flex items-center justify-center relative shadow-inner">${iconHtml}</div>
+                <div class="p-3 bg-black border-t border-yellow-600/30 flex justify-between items-center"><h4 class="font-bold text-sm text-yellow-500">${game.name}</h4> ${favBtn}</div>
+            </div>`; 
+            
+            if(game.isPopular) html += cardHtml;
+            allGamesHtml += cardHtml;
+        }); 
+        document.getElementById('games-container').innerHTML = html; 
+        document.getElementById('all-games-container').innerHTML = allGamesHtml;
+    }
+    
+    function openGame(id) { 
+        let game = appGamesList.find(g => g.id === id); if(!game) return;
+        if(game.maintenance) return showToast("Game under maintenance!");
+
+        let homeVid = document.getElementById('home-ad-video');
+        if(homeVid) homeVid.pause();
+
+        let loader = document.getElementById('game-transition-loader');
+        loader.classList.remove('hidden');
+        
+        setTimeout(() => {
+            loader.classList.add('hidden');
+            if(id === 'skycrash') { showModal('skycrash'); initSkyCrash(); }
+            else if(game.htmlCode) { 
+                document.getElementById('custom-game-title').innerText = game.name;
+                document.getElementById('custom-game-container').innerHTML = game.htmlCode;
+                showModal('customgame');
+            } 
+        }, 3000); 
+    }
+
+    function placeBetSystem(amount) {
+        if(!amount || amount <= 0) { showToast("Enter a valid bet amount!"); return false; } if(amount > currentUser.balance) { showToast("Insufficient Balance!"); return false; }
+        currentUser.balance -= amount; currentUser.currentTurnover += amount; currentUser.totalBet = (currentUser.totalBet || 0) + amount; saveDB(); updateBalances(); syncProfileUI();
+        allTransactions.unshift({ id: Date.now(), userId: currentUser.phone, type: 'bet', amount: amount, date: new Date().toLocaleString() }); saveDB(); return true;
+    }
+    function recordWinSystem(amount) { currentUser.balance += amount; updateBalances(); allTransactions.unshift({ id: Date.now(), userId: currentUser.phone, type: 'win', amount: amount.toFixed(2), date: new Date().toLocaleString() }); saveDB(); renderBetHistory(); }
+
+    let skyInterval;
+    function initSkyCrash() { document.getElementById('sky-btn-bet').classList.remove('hidden'); document.getElementById('sky-btn-cashout').classList.add('hidden'); document.getElementById('sky-crash-msg').classList.add('opacity-0', 'hidden'); document.getElementById('sky-multiplier').innerText = "1.00x"; document.getElementById('sky-multiplier').classList.replace('text-red-500', 'text-white'); }
+    function startSkyCrash() { 
+        let bet = parseFloat(document.getElementById('sky-bet').value); if(!placeBetSystem(bet)) return; 
+        document.getElementById('sky-btn-bet').classList.add('hidden'); document.getElementById('sky-btn-cashout').classList.remove('hidden'); 
+        let m = 1.00; let wr = (adminSettings.winRate || 60) / 100; let isWin = Math.random() <= wr;
+        let cp = isWin ? (Math.random() * 4.0 + 1.2) : (Math.random() * 0.2 + 1.01);
+        skyInterval = setInterval(() => { 
+            m += 0.03; document.getElementById('sky-multiplier').innerText = m.toFixed(2) + "x"; 
+            if(m >= cp) { 
+                clearInterval(skyInterval); document.getElementById('sky-btn-cashout').classList.add('hidden'); document.getElementById('sky-btn-bet').classList.remove('hidden'); 
+                let crashMsg = document.getElementById('sky-crash-msg'); crashMsg.classList.remove('hidden'); setTimeout(() => crashMsg.classList.remove('opacity-0'), 50); 
+                document.getElementById('sky-multiplier').classList.replace('text-white', 'text-red-500'); renderBetHistory(); 
+            } 
+        }, 100); 
+    }
+    function cashOutSkyCrash() { clearInterval(skyInterval); let m = parseFloat(document.getElementById('sky-multiplier').innerText); let bet = parseFloat(document.getElementById('sky-bet').value); let win = bet * m; recordWinSystem(win); document.getElementById('sky-btn-cashout').classList.add('hidden'); document.getElementById('sky-btn-bet').classList.remove('hidden'); document.getElementById('sky-multiplier').classList.replace('text-white', 'text-green-400'); showToast(`Cashed out! Won ৳${win.toFixed(2)}`); }
+
+    function openLiveChat() { document.getElementById('live-chat-modal').classList.remove('hidden'); renderChatMessages(); }
+    function closeLiveChat() { document.getElementById('live-chat-modal').classList.add('hidden'); }
+    function sendChatMessage() { if(!currentUser) return showToast("Login first!"); let input = document.getElementById('chat-input'); let txt = input.value.trim(); if(!txt) return; chatMessages.push({ id: Date.now(), userId: currentUser.phone, sender: 'user', text: txt, date: new Date().toLocaleTimeString() }); saveDB(); input.value = ''; renderChatMessages(); }
+    function renderChatMessages() { if(!currentUser) return; let list = document.getElementById('chat-msg-list'); list.innerHTML = ''; let myChats = chatMessages.filter(c => c.userId === currentUser.phone); myChats.forEach(c => { let div = document.createElement('div'); if(c.sender === 'user') div.className = "self-end bg-yellow-600 text-black font-bold px-4 py-2 rounded-2xl rounded-tr-none max-w-[80%] shadow text-sm"; else div.className = "self-start bg-gray-800 text-white px-4 py-2 rounded-2xl rounded-tl-none max-w-[80%] border border-gray-700 text-sm"; div.innerText = c.text; list.appendChild(div); }); list.scrollTop = list.scrollHeight; }
+</script>
+</body>
+</html>
